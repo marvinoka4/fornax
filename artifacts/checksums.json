@@ -9,6 +9,8 @@
     "figures/sweep_pressure_ratio.png": "7a517740cacbc161c2a1700fe0f9a2addc1c5bfc84592514c488aef5bb1167f7",
     "figures/sweep_tit.png": "08a8869ef8a090a278b2424844fe2efed9e58666c93012185ef95903d07e07b8",
     "scenarios.json": "fc8b978207926be63578102f97a5f01cf75ee1d57aff4f95779ae4e07d763e6d",
+    "surrogate_error.json": "2182d5e278ef08ef5b4e3de2ca22188aa75d85f576c893a4ea708a25c3175d72",
+    "surrogate_grid.json": "c14efab3680b8d8f30bca065b556336ea86fdeb89ae028922963eea269bbd47f",
     "sweeps.json": "d86e7671ff6050cd64008bc732c1ba7187316349b38c641f79ebb6c5d54a4c8c",
     "sweeps_ambient.csv": "b4474af254d638cc75f7f6936647b2b5d26fd74dc7356063d92315df2e2d6272",
     "sweeps_pressure_ratio.csv": "d9d51d9513db5a1a9e377b57c9f6de21b3c6b41c5a376cf2f28eda4e011f88e9",

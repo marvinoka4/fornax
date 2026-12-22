@@ -268,9 +268,11 @@ def solve_at_load(inp: GasTurbineInputs, load_factor: float) -> GasTurbineResult
     def residual(tit: float) -> float:
         return solve_gas_turbine(replace(inp, TIT=tit)).W_net - target
 
-    lo, hi = 750.0, inp.TIT
     if load_factor >= 1.0:
         return solve_gas_turbine(inp)
+    # Lowest useful TIT: just above the compressor discharge, where net work is negative.
+    lo = solve_gas_turbine(inp).streams["air_compressed"].T + 1.0
+    hi = inp.TIT
     if residual(lo) > 0.0:
         raise InfeasibleCaseError("load factor is below the minimum reachable by TIT reduction")
     tit = brentq(residual, lo, hi, xtol=1e-10, rtol=1e-14, maxiter=300)

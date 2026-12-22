@@ -19,12 +19,12 @@ ARTIFACTS = REPO_ROOT / "artifacts"
 @pytest.fixture(scope="module")
 def out(tmp_path_factory):
     d = tmp_path_factory.mktemp("artefacts")
-    run(d)
+    run(d, include_surrogate=False)
     return d
 
 
 def test_two_consecutive_runs_are_byte_identical(out, tmp_path):
-    run(tmp_path)
+    run(tmp_path, include_surrogate=False)
     assert compare(out, tmp_path) == []
 
 
@@ -82,4 +82,13 @@ def test_committed_artefacts_are_current(out):
     """Regenerate with `python -m pipeline.run` when pipeline code changes."""
     if not ARTIFACTS.exists():
         pytest.skip("artefacts not generated yet")
-    assert compare(ARTIFACTS, out) == []
+    skip = {"checksums.json", "surrogate_grid.json", "surrogate_error.json"}
+    problems = [p for p in compare(ARTIFACTS, out) if p.split(": ")[-1] not in skip]
+    assert problems == []
+
+
+@pytest.mark.slow
+def test_full_pipeline_including_surrogate_is_byte_identical_across_processes():
+    from pipeline.verify_determinism import main
+
+    assert main() == 0

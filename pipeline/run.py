@@ -146,7 +146,7 @@ def shares(rec: dict) -> dict:
     }
 
 
-def run(out: Path) -> None:
+def run(out: Path, include_surrogate: bool = True) -> None:
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "calibration.json", run_calibration())
 
@@ -171,14 +171,23 @@ def run(out: Path) -> None:
     exergy_figure({k: {"shares": shares(v)} for k, v in hot.items()}, fig / "exergy_shares.png")
     payback_figure(economics["cases"]["38C"]["retrofits"], fig / "payback_bands.png")
 
+    if include_surrogate:
+        from pipeline.surrogate import build_surrogate
+
+        surrogate = build_surrogate()
+        write_json(out / "surrogate_error.json", surrogate["error"])
+        write_json(out / "surrogate_grid.json", surrogate, compact=True)
+
     write_checksums(out)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the Fornax pipeline.")
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "artifacts")
+    parser.add_argument("--skip-surrogate", action="store_true",
+                        help="skip the slow surrogate grid (about 3 minutes)")
     args = parser.parse_args()
-    run(args.out)
+    run(args.out, include_surrogate=not args.skip_surrogate)
     print(f"artefacts written to {args.out}")
 
 

@@ -29,14 +29,16 @@ def normalise(obj: Any) -> Any:
     return obj
 
 
-def dumps_json(obj: Any) -> str:
+def dumps_json(obj: Any, compact: bool = False) -> str:
+    if compact:
+        return json.dumps(normalise(obj), separators=(",", ":"), sort_keys=True, ensure_ascii=True) + "\n"
     return json.dumps(normalise(obj), indent=2, sort_keys=True, ensure_ascii=True) + "\n"
 
 
-def write_json(path: Path, obj: Any) -> None:
+def write_json(path: Path, obj: Any, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(dumps_json(obj))
+        handle.write(dumps_json(obj, compact))
 
 
 def write_text(path: Path, text: str) -> None:

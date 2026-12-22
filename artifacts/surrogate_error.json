@@ -1,0 +1,46 @@
+{
+  "limit_percent": 0.5,
+  "max_percent": 0.351475661635,
+  "method": "maximum relative difference between multilinear interpolation and a full engine solve at random points that are not grid nodes",
+  "metrics_checked": [
+    "W_net_kW",
+    "eta_thermal_percent",
+    "eta_exergy_percent"
+  ],
+  "passes": true,
+  "per_scenario_percent": {
+    "CCGT": {
+      "W_net_kW": 0.140661504061,
+      "eta_exergy_percent": 0.319113405824,
+      "eta_thermal_percent": 0.317688130723
+    },
+    "CCHP": {
+      "W_net_kW": 0.0927249184835,
+      "eta_exergy_percent": 0.27286228938,
+      "eta_thermal_percent": 0.343638041102
+    },
+    "CCHP+IAC": {
+      "W_net_kW": 0.113994399677,
+      "eta_exergy_percent": 0.31607166158,
+      "eta_thermal_percent": 0.246721660335
+    },
+    "OCGT": {
+      "W_net_kW": 0.0927249184835,
+      "eta_exergy_percent": 0.351475661635,
+      "eta_thermal_percent": 0.343638041102
+    }
+  },
+  "test_points": 200,
+  "test_seed": 20260202,
+  "worst_case": {
+    "metric": "eta_exergy_percent",
+    "percent": 0.351475661635,
+    "point": [
+      33.3911688051,
+      16.3716682036,
+      977.575051661,
+      0.542876721018
+    ],
+    "scenario": "OCGT"
+  }
+}
