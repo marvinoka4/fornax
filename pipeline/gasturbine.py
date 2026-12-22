@@ -94,7 +94,13 @@ class GasTurbineResult:
 
     @property
     def eta_exergy(self) -> float:
+        """W_net over the exergy of the fuel stream at supply conditions."""
         return self.W_net / self.exergy_fuel
+
+    @property
+    def eta_exergy_total_input(self) -> float:
+        """W_net over the total exergy input (fuel stream plus air stream)."""
+        return self.W_net / (self.exergy_fuel + self.exergy_air)
 
     # Plant-level residuals, independent of the component bookkeeping.
     @property

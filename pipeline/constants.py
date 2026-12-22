@@ -33,3 +33,7 @@ T_SEARCH_MAX_K = 2000.0
 # Szargut reference-environment defect, which is at most 1.2e-4 of the CH4
 # chemical exergy for dead-state temperatures from 20 C to 42 C.
 REACTING_ROUTE_TOL_FRACTION = 2.0e-4
+
+# Agreement band, in percentage points, within which a calibration target is
+# reported as engine-verified. Deviations are always reported in full.
+CALIBRATION_TOL_PERCENT_POINTS = 0.01

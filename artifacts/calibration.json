@@ -1,0 +1,174 @@
+{
+  "agreement_band_percentage_points": 0.01,
+  "case": "Canaanland 2.4 MW OCGT, Scenario 1 baseline",
+  "closure": {
+    "combustor_route_difference_fraction": 3.82010527157e-05,
+    "max_energy_residual_kW": 1.81898940355e-12,
+    "max_mass_residual_kg_s": 3.5527136788e-15,
+    "max_route_difference_non_reacting_kW": 2.72848410532e-12,
+    "min_irreversibility_balance_kW": 3.7663091325,
+    "min_irreversibility_entropy_kW": 3.7663091325,
+    "passes": true,
+    "plant_energy_residual_kW": 1.93267624127e-12,
+    "plant_mass_residual_kg_s": 3.5527136788e-15
+  },
+  "components": [
+    {
+      "component": "air compressor",
+      "exergetic_efficiency_percent": 91.1705417608,
+      "exergy_in_kW": 3863.59622937,
+      "exergy_out_kW": 3522.46161377,
+      "irreversibility_kW": 341.134615604,
+      "share_of_fuel_exergy_percent": 3.50899541555
+    },
+    {
+      "component": "fuel compressor",
+      "exergetic_efficiency_percent": 99.9012105606,
+      "exergy_in_kW": 9793.2772087,
+      "exergy_out_kW": 9783.60248505,
+      "irreversibility_kW": 9.67472365169,
+      "share_of_fuel_exergy_percent": 0.0995166112954
+    },
+    {
+      "component": "fuel compressor motor",
+      "exergetic_efficiency_percent": 95.0,
+      "exergy_in_kW": 75.32618265,
+      "exergy_out_kW": 71.5598735175,
+      "irreversibility_kW": 3.7663091325,
+      "share_of_fuel_exergy_percent": 0.0387411915266
+    },
+    {
+      "component": "combustor",
+      "exergetic_efficiency_percent": 74.2577654781,
+      "exergy_in_kW": 13306.0640988,
+      "exergy_out_kW": 9880.78587286,
+      "irreversibility_kW": 3425.27822596,
+      "share_of_fuel_exergy_percent": 35.2332628882
+    },
+    {
+      "component": "gas turbine",
+      "exergetic_efficiency_percent": 95.6936400014,
+      "exergy_in_kW": 9880.78587286,
+      "exergy_out_kW": 9455.28366248,
+      "irreversibility_kW": 425.502210377,
+      "share_of_fuel_exergy_percent": 4.37682145764
+    },
+    {
+      "component": "mechanical and generator",
+      "exergetic_efficiency_percent": 96.0,
+      "exergy_in_kW": 2578.46477359,
+      "exergy_out_kW": 2475.32618265,
+      "irreversibility_kW": 103.138590944,
+      "share_of_fuel_exergy_percent": 1.06090917261
+    },
+    {
+      "component": "exhaust loss",
+      "exergetic_efficiency_percent": null,
+      "exergy_in_kW": 3053.85794664,
+      "exergy_out_kW": 0.0,
+      "irreversibility_kW": 0.0,
+      "share_of_fuel_exergy_percent": 31.4127416109
+    }
+  ],
+  "deviations_percentage_points": {
+    "exergy_fuel_basis": 0.0969963120063,
+    "exergy_total_input_basis": -0.0057620314121,
+    "net_thermal": -0.00609139076606
+  },
+  "efficiencies_percent": {
+    "exergy_fuel_basis": 24.686996312,
+    "exergy_total_input_basis": 24.5842379686,
+    "net_thermal_LHV": 25.6739086092
+  },
+  "exergy_balance_kW": {
+    "air": 40.6352871227,
+    "destruction_total": 4308.49467566,
+    "exhaust_loss_chemical": 147.909954901,
+    "exhaust_loss_physical": 2905.94799174,
+    "fuel_chemical": 9689.92369683,
+    "fuel_physical": 31.7936383479,
+    "residual": 0.0,
+    "residual_entropy_route": -0.508305656074,
+    "useful_work": 2400.0
+  },
+  "inputs_source": "pipeline/data/calibration_canaanland.json",
+  "pressures": {
+    "P2_difference_kPa": 0.0249999999999,
+    "P2_engine_kPa": 1033.515,
+    "P2_thesis_kPa": 1033.49
+  },
+  "solution": {
+    "W_air_compressor_kW": 3822.96094225,
+    "W_fuel_compressor_kW": 71.5598735175,
+    "W_net_kW": 2400.0,
+    "W_net_target_kW": 2400.0,
+    "W_turbine_kW": 6401.42571584,
+    "air_flow_kg_s": 10.9176904109,
+    "air_flow_kmol_s": 0.378421082199,
+    "exhaust_T_C": 576.432081601,
+    "fuel_flow_kg_s": 0.186924121768,
+    "fuel_lhv_power_kW": 9348.01177541,
+    "heat_rate_kJ_per_kWh": 14022.0176631
+  },
+  "streams": {
+    "air_compressed": {
+      "H_kW": 3876.5982164,
+      "T_C": 368.424492483,
+      "exergy_chemical_kW": 40.6352871227,
+      "exergy_physical_kW": 3481.82632664,
+      "m_dot_kg_s": 10.9176904109,
+      "n_dot_kmol_s": 0.378421082199,
+      "p_kPa": 1033.515
+    },
+    "air_in": {
+      "H_kW": 53.6372741506,
+      "T_C": 30.0,
+      "exergy_chemical_kW": 40.6352871227,
+      "exergy_physical_kW": 0.0,
+      "m_dot_kg_s": 10.9176904109,
+      "n_dot_kmol_s": 0.378421082199,
+      "p_kPa": 101.325
+    },
+    "exhaust": {
+      "H_kW": -3509.29437024,
+      "T_C": 576.432081601,
+      "exergy_chemical_kW": 147.909954901,
+      "exergy_physical_kW": 2905.94799174,
+      "m_dot_kg_s": 11.1046145327,
+      "n_dot_kmol_s": 0.390072526553,
+      "p_kPa": 103.35
+    },
+    "fuel_compressed": {
+      "H_kW": -797.506635291,
+      "T_C": 189.348003526,
+      "exergy_chemical_kW": 9689.92369683,
+      "exergy_physical_kW": 93.6787882137,
+      "m_dot_kg_s": 0.186924121768,
+      "n_dot_kmol_s": 0.0116514443538,
+      "p_kPa": 1500.0
+    },
+    "fuel_in": {
+      "H_kW": -869.066508809,
+      "T_C": 34.0,
+      "exergy_chemical_kW": 9689.92369683,
+      "exergy_physical_kW": 31.7936383479,
+      "m_dot_kg_s": 0.186924121768,
+      "n_dot_kmol_s": 0.0116514443538,
+      "p_kPa": 300.0
+    },
+    "products": {
+      "H_kW": 2892.1313456,
+      "T_C": 1050.0,
+      "exergy_chemical_kW": 147.909954901,
+      "exergy_physical_kW": 9732.87591796,
+      "m_dot_kg_s": 11.1046145327,
+      "n_dot_kmol_s": 0.390072526553,
+      "p_kPa": 1002.50955
+    }
+  },
+  "targets_engine_verified": true,
+  "targets_percent": {
+    "net_thermal": 25.68,
+    "overall_exergy": 24.59
+  }
+}

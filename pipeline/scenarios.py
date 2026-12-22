@@ -74,6 +74,10 @@ class OCGTResult:
     def eta_exergy(self) -> float:
         return self.core.eta_exergy
 
+    @property
+    def eta_exergy_total_input(self) -> float:
+        return self.core.eta_exergy_total_input
+
 
 def ocgt(inp: GasTurbineInputs) -> OCGTResult:
     """Scenario 1: open-cycle gas turbine with a physical and chemical exergy balance."""
@@ -116,7 +120,7 @@ def component_table(result: OCGTResult) -> list[dict]:
             "exergy_out_kW": 0.0,
             "irreversibility_kW": 0.0,
             "share_of_fuel_exergy_percent": 100.0 * result.balance.loss / fuel_ex,
-            "exergetic_efficiency_percent": float("nan"),
+            "exergetic_efficiency_percent": None,
         }
     )
     return rows
@@ -127,7 +131,7 @@ def format_component_table(rows: list[dict]) -> str:
     lines = [head, "-" * len(head)]
     for r in rows:
         eta = r["exergetic_efficiency_percent"]
-        eta_s = "-" if eta != eta else f"{eta:.2f}"
+        eta_s = "-" if eta is None else f"{eta:.2f}"
         lines.append(
             f"{r['component']:<28}{r['exergy_in_kW']:>12.2f}{r['exergy_out_kW']:>12.2f}"
             f"{r['irreversibility_kW']:>12.2f}{r['share_of_fuel_exergy_percent']:>11.2f}{eta_s:>10}"
