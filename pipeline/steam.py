@@ -59,6 +59,11 @@ def saturation_pressure(T: float) -> float:
     return st.p()
 
 
+def triple_point_pressure() -> float:
+    """Triple-point pressure of water, Pa (CoolProp, IAPWS-95)."""
+    return _water().keyed_output(CoolProp.iP_triple)
+
+
 def saturation_temperature(p: float) -> float:
     st = _water()
     st.update(CoolProp.PQ_INPUTS, p, 1.0)

@@ -112,3 +112,15 @@ def test_chiller_energy_and_cop():
 def test_chiller_requires_hotter_exhaust_than_stack():
     with pytest.raises(InfeasibleCaseError):
         absorption_chiller("chiller", EXHAUST, 900.0, 1.15, T_CHW, env(303.15))
+
+
+def test_dew_point_is_none_below_the_triple_point():
+    from pipeline.steam import triple_point_pressure, saturation_pressure
+
+    assert triple_point_pressure() == pytest.approx(611.655, abs=0.01)  # IAPWS-95 triple point
+    P = 101325.0
+    # Very dry air: vapour pressure below the triple point, so frost not dew.
+    assert dew_point(293.15, P, 6.103515625e-05) is None
+    rh_at_triple = triple_point_pressure() / saturation_pressure(303.15)
+    assert dew_point(303.15, P, rh_at_triple * 1.01) is not None
+    assert dew_point(303.15, P, rh_at_triple * 0.99) is None

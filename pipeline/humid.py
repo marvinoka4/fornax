@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pipeline.errors import InfeasibleCaseError
 from pipeline.fluids import Composition
-from pipeline.steam import saturation_pressure, saturation_temperature
+from pipeline.steam import saturation_pressure, saturation_temperature, triple_point_pressure
 
 # Water vapour fraction is kept just below saturation so the real-vapour
 # branch of the property model applies at a saturated state.
@@ -32,8 +32,16 @@ def saturated_vapour_fraction(T: float, P: float) -> float:
 
 
 def dew_point(T: float, P: float, relative_humidity: float) -> float | None:
-    """Dew-point temperature, K. None for completely dry air."""
+    """Dew-point temperature, K.
+
+    None for completely dry air, and None when the vapour partial pressure is
+    below the triple-point pressure of water: the vapour would then deposit as
+    frost, so there is no liquid dew point, and the liquid-vapour saturation
+    line is not defined there.
+    """
     if relative_humidity <= 0.0:
         return None
     pv = relative_humidity * saturation_pressure(T)
+    if pv < triple_point_pressure():
+        return None
     return saturation_temperature(pv)
