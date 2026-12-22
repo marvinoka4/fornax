@@ -1,0 +1,35 @@
+{
+  "_note": "Modelling assumptions that are not computed, cited or supplied as inputs. Each is labelled and can be changed only with a documented reason.",
+  "assumptions": {
+    "inlet_volume_flow_constant": {
+      "label": "assumption",
+      "statement": "Off-design ambient conditions: the compressor swallows a constant inlet volume flow, so air mass flow scales with ambient density (p/T). Pressure ratio and turbine inlet temperature stay at their set values.",
+      "rationale": "First-order standard treatment of ambient derating for a single-shaft gas turbine."
+    },
+    "part_load_by_tit": {
+      "label": "assumption",
+      "statement": "Part load is reached by lowering turbine inlet temperature at constant air flow and constant pressure ratio.",
+      "rationale": "Simplest closed-form control law. Real machines also move along the compressor map and may use variable inlet guide vanes, so part-load efficiency is conservative."
+    },
+    "dead_state_follows_ambient": {
+      "label": "assumption",
+      "statement": "The exergy dead state equals the ambient temperature and pressure of each case. The calibration case uses T0 = 30.0 C and P0 = 101.325 kPa.",
+      "rationale": "Standard exergy practice. Szargut chemical exergies are used as supplied (reference 298.15 K)."
+    },
+    "no_turbine_cooling_air": {
+      "label": "assumption",
+      "statement": "No compressor bleed for turbine blade cooling. All compressor air passes through the combustor.",
+      "rationale": "No cooling-air fraction was supplied for the calibration case."
+    },
+    "no_inlet_pressure_loss": {
+      "label": "assumption",
+      "statement": "Compressor inlet pressure equals ambient pressure. The only losses are the combustor pressure drop and the supplied exhaust back-pressure.",
+      "rationale": "No inlet filter loss was supplied for the calibration case."
+    },
+    "combustor_heat_loss_to_ambient": {
+      "label": "assumption",
+      "statement": "The 2 % combustor heat loss leaves to the environment at T0 and carries no exergy.",
+      "rationale": "The boundary temperature of the loss is unknown. This counts the whole loss as destruction in the combustor."
+    }
+  }
+}

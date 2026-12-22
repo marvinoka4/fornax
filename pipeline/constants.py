@@ -27,3 +27,9 @@ IRREV_FLOOR_KW = 1.0e-6
 # Temperature search bracket for property inversions, K.
 T_SEARCH_MIN_K = 275.0
 T_SEARCH_MAX_K = 2000.0
+
+# Allowed difference between the two irreversibility routes in a reacting
+# component, as a fraction of the exergy supplied to it. It covers the
+# Szargut reference-environment defect, which is at most 1.2e-4 of the CH4
+# chemical exergy for dead-state temperatures from 20 C to 42 C.
+REACTING_ROUTE_TOL_FRACTION = 2.0e-4

@@ -94,6 +94,7 @@ class ComponentResult:
     work_out: float = 0.0  # kW
     heat_loss: float = 0.0  # kW to the environment at T0
     env: Environment = DEFAULT_ENV
+    reacting: bool = False  # True when species change (combustion)
     notes: dict = field(default_factory=dict)
 
     # --- residuals -------------------------------------------------------

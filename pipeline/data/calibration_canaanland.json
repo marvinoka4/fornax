@@ -1,0 +1,35 @@
+{
+  "_note": "Scenario 1 calibration case: 2.4 MW Canaanland Independent Power Plant, Ota, Ogun State. Every value was supplied by the project owner. Labels: thesis-table-5 and thesis-chapter-3 are values from the 2017 thesis; engineering-standard is a small industrial gas turbine parameter chosen by the owner.",
+  "ambient": {
+    "T0_C": {"value": 30.0, "unit": "C", "label": "thesis-table-5"},
+    "P0_kPa": {"value": 101.325, "unit": "kPa", "label": "thesis-table-5"},
+    "dry_air_molar": {"N2": 0.79, "O2": 0.21, "label": "thesis-table-5"}
+  },
+  "fuel": {
+    "composition": {"CH4": 1.0, "label": "thesis-table-5"},
+    "T_fuel_C": {"value": 34.0, "unit": "C", "label": "thesis-table-5"},
+    "P_fuel_in_kPa": {"value": 300.0, "unit": "kPa", "label": "thesis-table-5"},
+    "P_fuel_out_kPa": {"value": 1500.0, "unit": "kPa", "label": "thesis-table-5"}
+  },
+  "gas_turbine": {
+    "W_net_target_kW": {"value": 2400.0, "unit": "kW", "label": "thesis-chapter-3"},
+    "pressure_ratio": {"value": 10.2, "unit": "-", "label": "owner"},
+    "TIT_C": {"value": 1050.0, "unit": "C", "label": "engineering-standard"},
+    "eta_air_compressor": {"value": 0.82, "unit": "-", "label": "engineering-standard"},
+    "eta_fuel_compressor": {"value": 0.80, "unit": "-", "label": "engineering-standard"},
+    "eta_gas_turbine": {"value": 0.85, "unit": "-", "label": "engineering-standard"},
+    "eta_combustion": {"value": 0.98, "unit": "-", "label": "engineering-standard", "note": "2 % heat loss"},
+    "combustor_pressure_drop_fraction": {"value": 0.03, "unit": "-", "label": "engineering-standard"},
+    "exhaust_back_pressure_kPa": {"value": 103.35, "unit": "kPa", "label": "engineering-standard"},
+    "eta_mechanical_generator": {"value": 0.96, "unit": "-", "label": "engineering-standard"},
+    "eta_fuel_compressor_motor": {"value": 0.95, "unit": "-", "label": "engineering-standard"}
+  },
+  "thesis_reference": {
+    "P2_kPa": {"value": 1033.49, "unit": "kPa", "label": "thesis"}
+  },
+  "targets": {
+    "_note": "Author-supplied comparison targets from the revised thesis. Never used by the model.",
+    "net_thermal_efficiency_percent": {"value": 25.68, "basis": "LHV", "label": "author-supplied"},
+    "overall_exergy_efficiency_percent": {"value": 24.59, "label": "author-supplied"}
+  }
+}
