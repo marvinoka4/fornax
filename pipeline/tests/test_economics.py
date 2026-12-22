@@ -158,6 +158,13 @@ def test_crossover_outside_range_is_reported():
     assert r["u_star"] is None and "CCHP" in r["status"]
 
 
+def test_numerical_noise_savings_give_no_payback():
+    same_output = PlantEnergy(1000.0, 4000.0, Q_cool_useful_kW=3500.0)
+    r = retrofit_case(PLANT, same_output, EconomicInputs(cooling_utilisation=0.0), 1.0e6, 2.0e6)
+    assert abs(r["annual_savings_usd"]) < 1.0
+    assert r["payback_years_base"] is None
+
+
 def test_invalid_diesel_share_rejected():
     with pytest.raises(ValueError):
         EconomicInputs(diesel_hours_percent=120.0)

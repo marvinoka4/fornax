@@ -78,7 +78,9 @@ export function annualSavingsUsd(baseline: PlantEnergy, retrofit: PlantEnergy, e
   return equivalentMwh * baseLcof - evaluate(retrofit, e, ref).annual_fuel_spend_usd;
 }
 
-const payback = (capex: number, savings: number): number | null => (savings > 0 ? capex / savings : null);
+/** Savings below this are floating-point noise and count as no payback. */
+export const MIN_SAVINGS_USD = 1;
+const payback = (capex: number, savings: number): number | null => (savings > MIN_SAVINGS_USD ? capex / savings : null);
 
 export function retrofitCase(
   baseline: PlantEnergy,

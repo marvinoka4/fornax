@@ -118,8 +118,13 @@ def annual_savings_usd(
     return equivalent_mwh * base_lcof - evaluate(retrofit, e)["annual_fuel_spend_usd"]
 
 
+# Savings below this are floating-point noise (for example a retrofit that
+# produces exactly the baseline output) and are reported as no payback.
+MIN_SAVINGS_USD = 1.0
+
+
 def _payback(capex: float, savings: float) -> float | None:
-    return capex / savings if savings > 0.0 else None
+    return capex / savings if savings > MIN_SAVINGS_USD else None
 
 
 def retrofit_case(

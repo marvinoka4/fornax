@@ -1,9 +1,5 @@
-import { Card } from "@/components/Card";
+import { RoiView } from "@/components/RoiView";
 
 export default function Page() {
-  return (
-    <Card title="roi">
-      <p className="text-muted">Coming in a later milestone.</p>
-    </Card>
-  );
+  return <RoiView />;
 }
