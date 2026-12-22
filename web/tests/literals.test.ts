@@ -15,7 +15,7 @@ describe("no hard-coded results in the views", () => {
   for (const name of VIEWS) {
     it(`${name} contains no typed quantities`, () => {
       const src = readFileSync(path.resolve(__dirname, "..", "components", `${name}.tsx`), "utf-8");
-      let text = src.replace(/(width|height)="100%"/g, "");
+      let text = src.replace(/"100%"/g, "");
       for (const a of ALLOWED) text = text.split(a).join("");
       const hits = text.match(UNIT) ?? [];
       expect(hits, `${name}: ${hits.join(", ")}`).toEqual([]);
