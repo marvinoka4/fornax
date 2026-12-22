@@ -66,3 +66,27 @@ def test_lhv_matches_supplied_value():
 
 def test_supplied_lhv_value_is_the_owner_value():
     assert LHV_CH4_KJ_PER_KG == 50009.66
+
+
+def test_ethane_and_propane_balance_per_element():
+    from pipeline.combustion import complete_combustion, element_balance_residual, oxygen_required
+
+    for sp, o2 in (("C2H6", 3.5), ("C3H8", 5.0)):
+        fuel = {sp: 1.0}
+        assert oxygen_required(fuel) == pytest.approx(o2, abs=1e-12)
+        oxidant = {"O2": o2 + 1.0, "N2": 3.76 * (o2 + 1.0)}
+        products = complete_combustion(fuel, oxidant)
+        reactants = {**fuel, **oxidant}
+        assert element_balance_residual(reactants, products) < 1e-12
+
+
+def test_ethane_and_propane_lhv_follow_from_formation_enthalpies():
+    from pipeline.combustion import lhv_molar
+    from pipeline.fluids import H_FORMATION
+
+    assert lhv_molar("C2H6") == pytest.approx(
+        H_FORMATION["C2H6"] - (2 * H_FORMATION["CO2"] + 3 * H_FORMATION["H2O"]), rel=1e-12
+    )
+    assert lhv_molar("C3H8") == pytest.approx(
+        H_FORMATION["C3H8"] - (3 * H_FORMATION["CO2"] + 4 * H_FORMATION["H2O"]), rel=1e-12
+    )

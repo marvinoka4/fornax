@@ -48,7 +48,8 @@ from pipeline.constants import (
 _DATA_PATH = Path(__file__).parent / "data" / "species.json"
 _RAW = json.loads(_DATA_PATH.read_text(encoding="utf-8"))
 
-SPECIES: tuple[str, ...] = ("N2", "O2", "CO2", "H2O", "CH4")
+# Species order is defined by data/species.json, so new species need data only.
+SPECIES: tuple[str, ...] = tuple(_RAW["species"])
 
 ATOMIC_MASS: dict[str, float] = {
     k: v for k, v in _RAW["atomic_masses_kg_per_kmol"].items() if k != "source"

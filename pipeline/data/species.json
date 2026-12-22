@@ -1,5 +1,5 @@
 {
-  "_note": "Species data on a molar basis. Enthalpies in kJ/kmol, entropies in kJ/(kmol K), standard state 298.15 K and 1 bar (ideal gas). Atoms give the elemental formula used for stoichiometry and molar mass. H2O is the gas-phase value.",
+  "_note": "Species data on a molar basis. Enthalpies in kJ/kmol, entropies in kJ/(kmol K), standard state 298.15 K and 1 bar (ideal gas). Atoms give the elemental formula used for stoichiometry and molar mass. H2O is the gas-phase value. Species order in this file defines the engine species order (pipeline.fluids.SPECIES). Append new species here; no code change is needed.",
   "reference": {
     "T_K": 298.15,
     "P_Pa": 100000.0,
@@ -8,7 +8,9 @@
   "species": {
     "N2": {
       "coolprop": "Nitrogen",
-      "atoms": {"N": 2},
+      "atoms": {
+        "N": 2
+      },
       "h_f_kJ_per_kmol": 0.0,
       "h_f_source": "element in its standard state",
       "s0_kJ_per_kmol_K": 191.609,
@@ -16,7 +18,9 @@
     },
     "O2": {
       "coolprop": "Oxygen",
-      "atoms": {"O": 2},
+      "atoms": {
+        "O": 2
+      },
       "h_f_kJ_per_kmol": 0.0,
       "h_f_source": "element in its standard state",
       "s0_kJ_per_kmol_K": 205.152,
@@ -24,7 +28,10 @@
     },
     "CO2": {
       "coolprop": "CarbonDioxide",
-      "atoms": {"C": 1, "O": 2},
+      "atoms": {
+        "C": 1,
+        "O": 2
+      },
       "h_f_kJ_per_kmol": -393520.0,
       "h_f_source": "NIST Chemistry WebBook, SRD 69, Delta_f H gas, -393.52 kJ/mol",
       "s0_kJ_per_kmol_K": 213.785,
@@ -32,7 +39,10 @@
     },
     "H2O": {
       "coolprop": "Water",
-      "atoms": {"H": 2, "O": 1},
+      "atoms": {
+        "H": 2,
+        "O": 1
+      },
       "h_f_kJ_per_kmol": -241826.0,
       "h_f_source": "NIST Chemistry WebBook, SRD 69, Delta_f H gas, -241.826 kJ/mol",
       "s0_kJ_per_kmol_K": 188.835,
@@ -40,11 +50,36 @@
     },
     "CH4": {
       "coolprop": "Methane",
-      "atoms": {"C": 1, "H": 4},
+      "atoms": {
+        "C": 1,
+        "H": 4
+      },
       "h_f_kJ_per_kmol": "derived_from_lhv",
       "h_f_source": "Derived from the supplied LHV_CH4 and the CO2 and H2O formation enthalpies. NIST Chemistry WebBook lists -74.87 kJ/mol for comparison.",
       "s0_kJ_per_kmol_K": 186.25,
       "s0_source": "NIST Chemistry WebBook, SRD 69, S gas 1 bar"
+    },
+    "C2H6": {
+      "coolprop": "Ethane",
+      "atoms": {
+        "C": 2,
+        "H": 6
+      },
+      "h_f_kJ_per_kmol": -84680.0,
+      "h_f_source": "NIST/NBS standard formation enthalpy of C2H6(g) at 298.15 K, -84.68 kJ/mol, owner-supplied (decision D3). NIST WebBook lists values from -83.8 to -84.67 kJ/mol across studies.",
+      "s0_kJ_per_kmol_K": 229.6,
+      "s0_source": "NIST/NBS standard entropy of C2H6(g), 298.15 K and 1 bar, owner-supplied (decision D3)"
+    },
+    "C3H8": {
+      "coolprop": "Propane",
+      "atoms": {
+        "C": 3,
+        "H": 8
+      },
+      "h_f_kJ_per_kmol": -103850.0,
+      "h_f_source": "NIST/NBS standard formation enthalpy of C3H8(g) at 298.15 K, -103.85 kJ/mol, owner-supplied (decision D3)",
+      "s0_kJ_per_kmol_K": 270.0,
+      "s0_source": "NIST/NBS standard entropy of C3H8(g), 298.15 K and 1 bar, owner-supplied (decision D3)"
     }
   },
   "lhv_ch4_kJ_per_kg": {

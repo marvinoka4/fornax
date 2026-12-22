@@ -63,9 +63,14 @@ def test_lhv_recovered_from_formation_enthalpies():
 
 
 def test_standard_entropy_reproduced_at_one_bar():
-    # Real-gas residual entropy at 1 bar is below 0.1 kJ/(kmol K) for these gases.
+    # Real-gas residual entropy at 1 bar is small for permanent gases. Propane is
+    # much closer to condensation at 298.15 K, so its residual is larger and
+    # gets a wider (measured, not assumed) tolerance.
+    wide = {"C3H8": 0.35}
     for sp in SPECIES:
-        assert species_s(sp, T_STD_K, 1.0e5) == pytest.approx(S_STANDARD[sp], abs=0.15)
+        assert species_s(sp, T_STD_K, 1.0e5) == pytest.approx(
+            S_STANDARD[sp], abs=wide.get(sp, 0.15)
+        )
 
 
 def test_mixture_matches_coolprop_mixture_air():
@@ -129,3 +134,12 @@ def test_stream_split_and_adiabatic_merge_close_energy():
     )  # kW, in = out
     assert abs(residual) < ENERGY_TOL_KW
     assert 700.0 < t_merge < 900.0
+
+
+def test_extended_species_are_data_driven():
+    assert SPECIES[:5] == ("N2", "O2", "CO2", "H2O", "CH4")
+    assert {"C2H6", "C3H8"} <= set(SPECIES)
+    assert ATOMS["C2H6"] == {"C": 2, "H": 6}
+    assert ATOMS["C3H8"] == {"C": 3, "H": 8}
+    assert H_FORMATION["C2H6"] == -84680.0
+    assert H_FORMATION["C3H8"] == -103850.0

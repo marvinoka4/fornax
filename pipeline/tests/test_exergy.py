@@ -28,6 +28,8 @@ def test_szargut_values_as_supplied():
         "H2O": 9500.0,
         "O2": 3970.0,
         "N2": 720.0,
+        "C2H6": 1495040.0,
+        "C3H8": 2154000.0,
     }
 
 

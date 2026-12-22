@@ -6,6 +6,8 @@
     "CO2": {"value": 19870.0, "source": "Szargut et al. (1988)"},
     "H2O": {"value": 9500.0, "source": "Szargut et al. (1988), H2O(g)"},
     "O2": {"value": 3970.0, "source": "Szargut et al. (1988)"},
-    "N2": {"value": 720.0, "source": "Szargut et al. (1988)"}
+    "N2": {"value": 720.0, "source": "Szargut et al. (1988)"},
+    "C2H6": {"value": 1495040.0, "source": "Szargut et al. (1988), owner-supplied (decision D3)"},
+    "C3H8": {"value": 2154000.0, "source": "Szargut et al. (1988), owner-supplied (decision D3)"}
   }
 }
