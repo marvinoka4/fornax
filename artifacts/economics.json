@@ -1,0 +1,851 @@
+{
+  "cases": {
+    "30C": {
+      "retrofits": {
+        "CCGT": {
+          "annual_savings_high_prices_usd": 855678.534876,
+          "annual_savings_low_prices_usd": 499145.812011,
+          "annual_savings_usd": 641758.901157,
+          "baseline": {
+            "annual_co2_tonnes": 13044.2413574,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 16926.4595355,
+            "annual_fuel_GJ": 237819.203515,
+            "annual_fuel_spend_usd": 1014341.00684,
+            "co2_kg_per_mwh": 770.642043013,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.050144569,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+          },
+          "capex_base_usd": 2150000.0,
+          "capex_high_usd": 2500000.0,
+          "capex_low_usd": 1800000.0,
+          "label": "parametric reference assumption",
+          "payback_years_base": 3.35016779062,
+          "payback_years_best": 2.10359372899,
+          "payback_years_worst": 5.0085564976,
+          "retrofit": {
+            "annual_co2_tonnes": 13044.2413574,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 27635.5859523,
+            "annual_fuel_GJ": 237819.203515,
+            "annual_fuel_spend_usd": 1014341.00684,
+            "co2_kg_per_mwh": 472.008857707,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 8.60554228615,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 36.7041613878
+          }
+        },
+        "CCHP": {
+          "annual_savings_high_prices_usd": 977139.119464,
+          "annual_savings_low_prices_usd": 569997.819687,
+          "annual_savings_usd": 732854.339598,
+          "baseline": {
+            "annual_co2_tonnes": 13044.2413574,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 16926.4595355,
+            "annual_fuel_GJ": 237819.203515,
+            "annual_fuel_spend_usd": 1014341.00684,
+            "co2_kg_per_mwh": 770.642043013,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.050144569,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+          },
+          "capex_base_usd": 1150000.0,
+          "capex_high_usd": 1400000.0,
+          "capex_low_usd": 900000.0,
+          "label": "parametric reference assumption",
+          "payback_years_base": 1.56920678212,
+          "payback_years_best": 0.92105615472,
+          "payback_years_worst": 2.45614974592,
+          "retrofit": {
+            "annual_co2_tonnes": 13044.2413574,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 16926.4595355,
+            "annual_fuel_GJ": 237819.203515,
+            "annual_fuel_spend_usd": 1014341.00684,
+            "co2_kg_per_mwh": 770.642043013,
+            "displaced_electricity_kW": 1747.03565327,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.050144569,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+          }
+        },
+        "CCHP+IAC": {
+          "annual_savings_high_prices_usd": 1019966.34171,
+          "annual_savings_low_prices_usd": 594980.366,
+          "annual_savings_usd": 764974.756285,
+          "baseline": {
+            "annual_co2_tonnes": 13044.2413574,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 16926.4595355,
+            "annual_fuel_GJ": 237819.203515,
+            "annual_fuel_spend_usd": 1014341.00684,
+            "co2_kg_per_mwh": 770.642043013,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.050144569,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+          },
+          "capex_base_usd": 1150000.0,
+          "capex_high_usd": 1400000.0,
+          "capex_low_usd": 900000.0,
+          "label": "parametric reference assumption",
+          "payback_years_base": 1.50331758081,
+          "payback_years_best": 0.882382058302,
+          "payback_years_worst": 2.35301882214,
+          "retrofit": {
+            "annual_co2_tonnes": 14237.3356207,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 19121.3786627,
+            "annual_fuel_GJ": 259571.386693,
+            "annual_fuel_spend_usd": 1107117.91913,
+            "co2_kg_per_mwh": 744.576835797,
+            "displaced_electricity_kW": 1731.2158266,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 13.5749305148,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 57.8994819704
+          }
+        }
+      },
+      "scenarios": {
+        "CCGT": {
+          "annual_co2_tonnes": 13044.2413574,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 27635.5859523,
+          "annual_fuel_GJ": 237819.203515,
+          "annual_fuel_spend_usd": 1014341.00684,
+          "co2_kg_per_mwh": 472.008857707,
+          "displaced_electricity_kW": 0.0,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 8.60554228615,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 36.7041613878
+        },
+        "CCHP": {
+          "annual_co2_tonnes": 13044.2413574,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 16926.4595355,
+          "annual_fuel_GJ": 237819.203515,
+          "annual_fuel_spend_usd": 1014341.00684,
+          "co2_kg_per_mwh": 770.642043013,
+          "displaced_electricity_kW": 1747.03565327,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 14.050144569,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+        },
+        "CCHP+IAC": {
+          "annual_co2_tonnes": 14237.3356207,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 19121.3786627,
+          "annual_fuel_GJ": 259571.386693,
+          "annual_fuel_spend_usd": 1107117.91913,
+          "co2_kg_per_mwh": 744.576835797,
+          "displaced_electricity_kW": 1731.2158266,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 13.5749305148,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 57.8994819704
+        },
+        "OCGT": {
+          "annual_co2_tonnes": 13044.2413574,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 16926.4595355,
+          "annual_fuel_GJ": 237819.203515,
+          "annual_fuel_spend_usd": 1014341.00684,
+          "co2_kg_per_mwh": 770.642043013,
+          "displaced_electricity_kW": 0.0,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 14.050144569,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+        }
+      },
+      "vectors": [
+        {
+          "inputs": {
+            "diesel_hours_percent": 0.0,
+            "diesel_usd_per_l": 1.0,
+            "gas_usd_per_mmbtu": 4.5
+          },
+          "retrofits": {
+            "CCGT": {
+              "annual_savings_usd": 641758.901157,
+              "payback_years_base": 3.35016779062
+            },
+            "CCHP": {
+              "annual_savings_usd": 732854.339598,
+              "payback_years_base": 1.56920678212
+            },
+            "CCHP+IAC": {
+              "annual_savings_usd": 764974.756285,
+              "payback_years_base": 1.50331758081
+            }
+          },
+          "scenarios": {
+            "CCGT": {
+              "annual_co2_tonnes": 13044.2413574,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 27635.5859523,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 1014341.00684,
+              "co2_kg_per_mwh": 472.008857707,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 8.60554228615,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 36.7041613878
+            },
+            "CCHP": {
+              "annual_co2_tonnes": 13044.2413574,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 16926.4595355,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 1014341.00684,
+              "co2_kg_per_mwh": 770.642043013,
+              "displaced_electricity_kW": 1747.03565327,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 14.050144569,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+            },
+            "CCHP+IAC": {
+              "annual_co2_tonnes": 14237.3356207,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 19121.3786627,
+              "annual_fuel_GJ": 259571.386693,
+              "annual_fuel_spend_usd": 1107117.91913,
+              "co2_kg_per_mwh": 744.576835797,
+              "displaced_electricity_kW": 1731.2158266,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 13.5749305148,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 57.8994819704
+            },
+            "OCGT": {
+              "annual_co2_tonnes": 13044.2413574,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 16926.4595355,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 1014341.00684,
+              "co2_kg_per_mwh": 770.642043013,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 14.050144569,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 59.9263540442
+            }
+          }
+        },
+        {
+          "inputs": {
+            "diesel_hours_percent": 20.0,
+            "diesel_usd_per_l": 1.15,
+            "gas_usd_per_mmbtu": 6.0
+          },
+          "retrofits": {
+            "CCGT": {
+              "annual_savings_usd": 1651215.95929,
+              "payback_years_base": 1.30207074847
+            },
+            "CCHP": {
+              "annual_savings_usd": 1885600.30752,
+              "payback_years_base": 0.609885348137
+            },
+            "CCHP+IAC": {
+              "annual_savings_usd": 1968244.65349,
+              "payback_years_base": 0.58427695864
+            }
+          },
+          "scenarios": {
+            "CCGT": {
+              "annual_co2_tonnes": 13996.0381441,
+              "annual_diesel_litres": 1328598.90232,
+              "annual_electricity_MWh": 27635.5859523,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 2609852.47829,
+              "co2_kg_per_mwh": 506.449842182,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 8.60554228615,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 94.4381089947
+            },
+            "CCHP": {
+              "annual_co2_tonnes": 13996.0381441,
+              "annual_diesel_litres": 1328598.90232,
+              "annual_electricity_MWh": 16926.4595355,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 2609852.47829,
+              "co2_kg_per_mwh": 826.873340806,
+              "displaced_electricity_kW": 1747.03565327,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 14.050144569,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 154.187736238
+            },
+            "CCHP+IAC": {
+              "annual_co2_tonnes": 15276.1886996,
+              "annual_diesel_litres": 1450119.47873,
+              "annual_electricity_MWh": 19121.3786627,
+              "annual_fuel_GJ": 259571.386693,
+              "annual_fuel_spend_usd": 2848563.18095,
+              "co2_kg_per_mwh": 798.906238356,
+              "displaced_electricity_kW": 1731.2158266,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 13.5749305148,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 148.972688173
+            },
+            "OCGT": {
+              "annual_co2_tonnes": 13996.0381441,
+              "annual_diesel_litres": 1328598.90232,
+              "annual_electricity_MWh": 16926.4595355,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 2609852.47829,
+              "co2_kg_per_mwh": 826.873340806,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 14.050144569,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 154.187736238
+            }
+          }
+        },
+        {
+          "inputs": {
+            "diesel_hours_percent": 5.0,
+            "diesel_usd_per_l": 0.9,
+            "gas_usd_per_mmbtu": 3.5
+          },
+          "retrofits": {
+            "CCGT": {
+              "annual_savings_usd": 663320.22103,
+              "payback_years_base": 3.24127010128
+            },
+            "CCHP": {
+              "annual_savings_usd": 757476.21365,
+              "payback_years_base": 1.51819948835
+            },
+            "CCHP+IAC": {
+              "annual_savings_usd": 790675.787288,
+              "payback_years_base": 1.45445202508
+            }
+          },
+          "scenarios": {
+            "CCGT": {
+              "annual_co2_tonnes": 13282.1905541,
+              "annual_diesel_litres": 332149.72558,
+              "annual_electricity_MWh": 27635.5859523,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 1048420.05252,
+              "co2_kg_per_mwh": 480.619103826,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 8.60554228615,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 37.9373194521
+            },
+            "CCHP": {
+              "annual_co2_tonnes": 13282.1905541,
+              "annual_diesel_litres": 332149.72558,
+              "annual_electricity_MWh": 16926.4595355,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 1048420.05252,
+              "co2_kg_per_mwh": 784.699867461,
+              "displaced_electricity_kW": 1747.03565327,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 14.050144569,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 61.9397134008
+            },
+            "CCHP+IAC": {
+              "annual_co2_tonnes": 14497.0488905,
+              "annual_diesel_litres": 362529.869683,
+              "annual_electricity_MWh": 19121.3786627,
+              "annual_fuel_GJ": 259571.386693,
+              "annual_fuel_spend_usd": 1144314.01185,
+              "co2_kg_per_mwh": 758.159186437,
+              "displaced_electricity_kW": 1731.2158266,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 13.5749305148,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 59.8447440447
+            },
+            "OCGT": {
+              "annual_co2_tonnes": 13282.1905541,
+              "annual_diesel_litres": 332149.72558,
+              "annual_electricity_MWh": 16926.4595355,
+              "annual_fuel_GJ": 237819.203515,
+              "annual_fuel_spend_usd": 1048420.05252,
+              "co2_kg_per_mwh": 784.699867461,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 14.050144569,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 61.9397134008
+            }
+          }
+        }
+      ]
+    },
+    "38C": {
+      "retrofits": {
+        "CCGT": {
+          "annual_savings_high_prices_usd": 856008.108641,
+          "annual_savings_low_prices_usd": 499338.063374,
+          "annual_savings_usd": 642006.081481,
+          "baseline": {
+            "annual_co2_tonnes": 12498.3403999,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 15889.7149333,
+            "annual_fuel_GJ": 227866.479754,
+            "annual_fuel_spend_usd": 971890.877953,
+            "co2_kg_per_mwh": 786.567943629,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.3405014319,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+          },
+          "capex_base_usd": 2150000.0,
+          "capex_high_usd": 2500000.0,
+          "capex_low_usd": 1800000.0,
+          "label": "parametric reference assumption",
+          "payback_years_base": 3.34887793437,
+          "payback_years_best": 2.10278381925,
+          "payback_years_worst": 5.00662814108,
+          "retrofit": {
+            "annual_co2_tonnes": 12498.3403999,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 26386.051355,
+            "annual_fuel_GJ": 227866.479754,
+            "annual_fuel_spend_usd": 971890.877953,
+            "co2_kg_per_mwh": 473.672253259,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 8.63586887967,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 36.8335096782
+          }
+        },
+        "CCHP": {
+          "annual_savings_high_prices_usd": 976374.731975,
+          "annual_savings_low_prices_usd": 569551.926985,
+          "annual_savings_usd": 732281.048981,
+          "baseline": {
+            "annual_co2_tonnes": 12498.3403999,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 15889.7149333,
+            "annual_fuel_GJ": 227866.479754,
+            "annual_fuel_spend_usd": 971890.877953,
+            "co2_kg_per_mwh": 786.567943629,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.3405014319,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+          },
+          "capex_base_usd": 1150000.0,
+          "capex_high_usd": 1400000.0,
+          "capex_low_usd": 900000.0,
+          "label": "parametric reference assumption",
+          "payback_years_base": 1.57043528793,
+          "payback_years_best": 0.921777234218,
+          "payback_years_worst": 2.45807262458,
+          "retrofit": {
+            "annual_co2_tonnes": 12498.3403999,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 15889.7149333,
+            "annual_fuel_GJ": 227866.479754,
+            "annual_fuel_spend_usd": 971890.877953,
+            "co2_kg_per_mwh": 786.567943629,
+            "displaced_electricity_kW": 1710.32386209,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.3405014319,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+          }
+        },
+        "CCHP+IAC": {
+          "annual_savings_high_prices_usd": 1008756.526,
+          "annual_savings_low_prices_usd": 588441.306836,
+          "annual_savings_usd": 756567.394504,
+          "baseline": {
+            "annual_co2_tonnes": 12498.3403999,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 15889.7149333,
+            "annual_fuel_GJ": 227866.479754,
+            "annual_fuel_spend_usd": 971890.877953,
+            "co2_kg_per_mwh": 786.567943629,
+            "displaced_electricity_kW": 0.0,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 14.3405014319,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+          },
+          "capex_base_usd": 1150000.0,
+          "capex_high_usd": 1400000.0,
+          "capex_low_usd": 900000.0,
+          "label": "parametric reference assumption",
+          "payback_years_base": 1.52002321056,
+          "payback_years_best": 0.892187536634,
+          "payback_years_worst": 2.37916676436,
+          "retrofit": {
+            "annual_co2_tonnes": 14237.3356207,
+            "annual_diesel_litres": 0.0,
+            "annual_electricity_MWh": 19121.3786627,
+            "annual_fuel_GJ": 259571.386693,
+            "annual_fuel_spend_usd": 1107117.91913,
+            "co2_kg_per_mwh": 744.576835797,
+            "displaced_electricity_kW": 1621.21887682,
+            "fuel_cost_usd_per_gj": 4.26517704141,
+            "heat_rate_GJ_per_MWh": 13.5749305148,
+            "label": "parametric reference assumption",
+            "levelised_fuel_cost_usd_per_mwh": 57.8994819704
+          }
+        }
+      },
+      "scenarios": {
+        "CCGT": {
+          "annual_co2_tonnes": 12498.3403999,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 26386.051355,
+          "annual_fuel_GJ": 227866.479754,
+          "annual_fuel_spend_usd": 971890.877953,
+          "co2_kg_per_mwh": 473.672253259,
+          "displaced_electricity_kW": 0.0,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 8.63586887967,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 36.8335096782
+        },
+        "CCHP": {
+          "annual_co2_tonnes": 12498.3403999,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 15889.7149333,
+          "annual_fuel_GJ": 227866.479754,
+          "annual_fuel_spend_usd": 971890.877953,
+          "co2_kg_per_mwh": 786.567943629,
+          "displaced_electricity_kW": 1710.32386209,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 14.3405014319,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+        },
+        "CCHP+IAC": {
+          "annual_co2_tonnes": 14237.3356207,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 19121.3786627,
+          "annual_fuel_GJ": 259571.386693,
+          "annual_fuel_spend_usd": 1107117.91913,
+          "co2_kg_per_mwh": 744.576835797,
+          "displaced_electricity_kW": 1621.21887682,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 13.5749305148,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 57.8994819704
+        },
+        "OCGT": {
+          "annual_co2_tonnes": 12498.3403999,
+          "annual_diesel_litres": 0.0,
+          "annual_electricity_MWh": 15889.7149333,
+          "annual_fuel_GJ": 227866.479754,
+          "annual_fuel_spend_usd": 971890.877953,
+          "co2_kg_per_mwh": 786.567943629,
+          "displaced_electricity_kW": 0.0,
+          "fuel_cost_usd_per_gj": 4.26517704141,
+          "heat_rate_GJ_per_MWh": 14.3405014319,
+          "label": "parametric reference assumption",
+          "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+        }
+      },
+      "vectors": [
+        {
+          "inputs": {
+            "diesel_hours_percent": 0.0,
+            "diesel_usd_per_l": 1.0,
+            "gas_usd_per_mmbtu": 4.5
+          },
+          "retrofits": {
+            "CCGT": {
+              "annual_savings_usd": 642006.081481,
+              "payback_years_base": 3.34887793437
+            },
+            "CCHP": {
+              "annual_savings_usd": 732281.048981,
+              "payback_years_base": 1.57043528793
+            },
+            "CCHP+IAC": {
+              "annual_savings_usd": 756567.394504,
+              "payback_years_base": 1.52002321056
+            }
+          },
+          "scenarios": {
+            "CCGT": {
+              "annual_co2_tonnes": 12498.3403999,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 26386.051355,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 971890.877953,
+              "co2_kg_per_mwh": 473.672253259,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 8.63586887967,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 36.8335096782
+            },
+            "CCHP": {
+              "annual_co2_tonnes": 12498.3403999,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 15889.7149333,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 971890.877953,
+              "co2_kg_per_mwh": 786.567943629,
+              "displaced_electricity_kW": 1710.32386209,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 14.3405014319,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+            },
+            "CCHP+IAC": {
+              "annual_co2_tonnes": 14237.3356207,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 19121.3786627,
+              "annual_fuel_GJ": 259571.386693,
+              "annual_fuel_spend_usd": 1107117.91913,
+              "co2_kg_per_mwh": 744.576835797,
+              "displaced_electricity_kW": 1621.21887682,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 13.5749305148,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 57.8994819704
+            },
+            "OCGT": {
+              "annual_co2_tonnes": 12498.3403999,
+              "annual_diesel_litres": 0.0,
+              "annual_electricity_MWh": 15889.7149333,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 971890.877953,
+              "co2_kg_per_mwh": 786.567943629,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.26517704141,
+              "heat_rate_GJ_per_MWh": 14.3405014319,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 61.1647774698
+            }
+          }
+        },
+        {
+          "inputs": {
+            "diesel_hours_percent": 20.0,
+            "diesel_usd_per_l": 1.15,
+            "gas_usd_per_mmbtu": 6.0
+          },
+          "retrofits": {
+            "CCGT": {
+              "annual_savings_usd": 1651851.94282,
+              "payback_years_base": 1.30156943505
+            },
+            "CCHP": {
+              "annual_savings_usd": 1884125.25729,
+              "payback_years_base": 0.610362817201
+            },
+            "CCHP+IAC": {
+              "annual_savings_usd": 1946612.90062,
+              "payback_years_base": 0.590769741448
+            }
+          },
+          "scenarios": {
+            "CCGT": {
+              "annual_co2_tonnes": 13410.3045308,
+              "annual_diesel_litres": 1272997.0936,
+              "annual_electricity_MWh": 26386.051355,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 2500630.26079,
+              "co2_kg_per_mwh": 508.234610415,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 8.63586887967,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 94.7709161611
+            },
+            "CCHP": {
+              "annual_co2_tonnes": 13410.3045308,
+              "annual_diesel_litres": 1272997.0936,
+              "annual_electricity_MWh": 15889.7149333,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 2500630.26079,
+              "co2_kg_per_mwh": 843.961303717,
+              "displaced_electricity_kW": 1710.32386209,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 14.3405014319,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 157.374142411
+            },
+            "CCHP+IAC": {
+              "annual_co2_tonnes": 15276.1886996,
+              "annual_diesel_litres": 1450119.47873,
+              "annual_electricity_MWh": 19121.3786627,
+              "annual_fuel_GJ": 259571.386693,
+              "annual_fuel_spend_usd": 2848563.18095,
+              "co2_kg_per_mwh": 798.906238356,
+              "displaced_electricity_kW": 1621.21887682,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 13.5749305148,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 148.972688173
+            },
+            "OCGT": {
+              "annual_co2_tonnes": 13410.3045308,
+              "annual_diesel_litres": 1272997.0936,
+              "annual_electricity_MWh": 15889.7149333,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 2500630.26079,
+              "co2_kg_per_mwh": 843.961303717,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 10.9741031831,
+              "heat_rate_GJ_per_MWh": 14.3405014319,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 157.374142411
+            }
+          }
+        },
+        {
+          "inputs": {
+            "diesel_hours_percent": 5.0,
+            "diesel_usd_per_l": 0.9,
+            "gas_usd_per_mmbtu": 3.5
+          },
+          "retrofits": {
+            "CCGT": {
+              "annual_savings_usd": 663575.705927,
+              "payback_years_base": 3.24002217199
+            },
+            "CCHP": {
+              "annual_savings_usd": 756883.662058,
+              "payback_years_base": 1.5193880614
+            },
+            "CCHP+IAC": {
+              "annual_savings_usd": 781985.961459,
+              "payback_years_base": 1.47061463591
+            }
+          },
+          "scenarios": {
+            "CCGT": {
+              "annual_co2_tonnes": 12726.3314326,
+              "annual_diesel_litres": 318249.273399,
+              "annual_electricity_MWh": 26386.051355,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 1004543.71699,
+              "co2_kg_per_mwh": 482.312842548,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 8.63586887967,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 38.0710134865
+            },
+            "CCHP": {
+              "annual_co2_tonnes": 12726.3314326,
+              "annual_diesel_litres": 318249.273399,
+              "annual_electricity_MWh": 15889.7149333,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 1004543.71699,
+              "co2_kg_per_mwh": 800.916283651,
+              "displaced_electricity_kW": 1710.32386209,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 14.3405014319,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 63.2197444201
+            },
+            "CCHP+IAC": {
+              "annual_co2_tonnes": 14497.0488905,
+              "annual_diesel_litres": 362529.869683,
+              "annual_electricity_MWh": 19121.3786627,
+              "annual_fuel_GJ": 259571.386693,
+              "annual_fuel_spend_usd": 1144314.01185,
+              "co2_kg_per_mwh": 758.159186437,
+              "displaced_electricity_kW": 1621.21887682,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 13.5749305148,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 59.8447440447
+            },
+            "OCGT": {
+              "annual_co2_tonnes": 12726.3314326,
+              "annual_diesel_litres": 318249.273399,
+              "annual_electricity_MWh": 15889.7149333,
+              "annual_fuel_GJ": 227866.479754,
+              "annual_fuel_spend_usd": 1004543.71699,
+              "co2_kg_per_mwh": 800.916283651,
+              "displaced_electricity_kW": 0.0,
+              "fuel_cost_usd_per_gj": 4.40847516527,
+              "heat_rate_GJ_per_MWh": 14.3405014319,
+              "label": "parametric reference assumption",
+              "levelised_fuel_cost_usd_per_mwh": 63.2197444201
+            }
+          }
+        }
+      ]
+    }
+  },
+  "label": "parametric reference assumption",
+  "reference": {
+    "capex_usd": {
+      "ccgt_hrsg_and_steam_turbine": {
+        "high": 2500000.0,
+        "low": 1800000.0
+      },
+      "cchp_absorption_chiller": {
+        "high": 1400000.0,
+        "low": 900000.0,
+        "note": "IAC coils are not costed; no value was supplied"
+      }
+    },
+    "co2_kg_per_GJ_diesel": 74.8603351955,
+    "co2_kg_per_GJ_gas": 54.8494030953,
+    "co2_kg_per_kg_ch4": 2.743,
+    "co2_kg_per_litre_diesel": 2.68,
+    "diesel_lhv_MJ_per_litre": 35.8,
+    "diesel_usd_per_litre": {
+      "base": 1.0,
+      "high": 1.15,
+      "low": 0.9
+    },
+    "electric_chiller_cop": 3.5,
+    "gas_usd_per_mmbtu": {
+      "base": 4.5,
+      "high": 6.0,
+      "low": 3.5
+    },
+    "gj_per_mmbtu": 1.05505585262,
+    "operating_hours_per_year": 7000.0
+  },
+  "test_vectors": [
+    {
+      "diesel_hours_percent": 0.0,
+      "diesel_usd_per_l": 1.0,
+      "gas_usd_per_mmbtu": 4.5
+    },
+    {
+      "diesel_hours_percent": 20.0,
+      "diesel_usd_per_l": 1.15,
+      "gas_usd_per_mmbtu": 6.0
+    },
+    {
+      "diesel_hours_percent": 5.0,
+      "diesel_usd_per_l": 0.9,
+      "gas_usd_per_mmbtu": 3.5
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "calibration.json": "6dfa98748978ecce9f764c104816e42e40593bc27832ad48d7258b523e9c5ef6",
+    "economics.json": "99fd098d2acda79931af903ac5f655f43b8c39b089fa28bf30f719fb25a064a3",
+    "figures/exergy_shares.png": "be1794f8b2790980183ab5fad8bc2afddc638587961ee16f4e6c4746fab6f2ca",
+    "figures/payback_bands.png": "7e6ce7c7b00cc15e727248e46d1afbd177adc1a0c8823fbb9d4e0bcb8441e69b",
+    "figures/sweep_ambient.png": "15c66fca73fbaa1d3c8b36cfeb2109d8bf7f1cc377e4b5347fe9b08d5ffd8435",
+    "figures/sweep_pressure_ratio.png": "7a517740cacbc161c2a1700fe0f9a2addc1c5bfc84592514c488aef5bb1167f7",
+    "figures/sweep_tit.png": "08a8869ef8a090a278b2424844fe2efed9e58666c93012185ef95903d07e07b8",
+    "scenarios.json": "61e366132978a012c34eeb8ef7b1827d66c9bc2c7dffa7fc6435e21c90bf9640",
+    "sweeps.json": "238e0e4a2ca280d9bdc112e73937c54736e449022bfa38b122d7d075af64aa7a",
+    "sweeps_ambient.csv": "0705fc7c0820e62a9d482df67db136b6279619e23d651eefee23d9a46c07bb4e",
+    "sweeps_pressure_ratio.csv": "96db3a536514931429f4e3ff596f38fdd9e96d5b203eafbe2934f379936ee245",
+    "sweeps_tit.csv": "d970ccc0d8c37987c5a5fee596ab7f3812c5501332a8718e55bd0b6861e55f39"
+  }
+}
