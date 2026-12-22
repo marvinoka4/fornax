@@ -25,6 +25,7 @@ PRESSURE_RATIO_GRID = tuple(float(v) for v in range(6, 19))
 TIT_GRID_C = tuple(float(v) for v in range(950, 1201, 25))
 
 BASE_AMBIENT_C = 30.0
+REFERENCE_AMBIENTS = (30.0, 38.0)
 
 _CAL = canaanland_inputs()
 _N_DESIGN = air_flow_for_net_power(_CAL, w_net_target_kw())
@@ -88,7 +89,11 @@ def metrics(result: PlantResult) -> dict:
         "air_flow_kg_s": result.core.streams["air_in"].m_dot,
         "max_mass_residual_kg_s": max(abs(result.closure.max_mass_residual), abs(result.mass_residual)),
         "max_energy_residual_kW": max(abs(result.closure.max_energy_residual), abs(result.energy_residual)),
-        "min_irreversibility_kW": result.closure.min_irreversibility,
+        "min_irreversibility_kW": min(
+            result.closure.min_irreversibility, result.closure.min_irreversibility_entropy
+        ),
+        "max_route_difference_kW": result.closure.max_route_difference,
+        "reacting_route_fraction": result.closure.max_reacting_route_fraction,
         "closure_passes": bool(
             result.closure.passes
             and abs(result.mass_residual) < 1e-9
@@ -167,6 +172,8 @@ ROW_COLUMNS = (
     "max_mass_residual_kg_s",
     "max_energy_residual_kW",
     "min_irreversibility_kW",
+    "max_route_difference_kW",
+    "reacting_route_fraction",
     "closure_passes",
     "feasible",
     "flags",

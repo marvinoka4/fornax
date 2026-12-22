@@ -156,7 +156,9 @@
           "fuel_lhv_kW": 9437.26998075,
           "max_energy_residual_kW": 5.52063283976e-10,
           "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 5.25687937625e-10,
           "min_irreversibility_kW": 0.340941824266,
+          "reacting_route_fraction": 3.83812086781e-05,
           "stack_T_C": 138.672243542
         }
       },
@@ -276,7 +278,9 @@
           "fuel_lhv_kW": 9437.26998075,
           "max_energy_residual_kW": 3.63797880709e-12,
           "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 3.58113538823e-12,
           "min_irreversibility_kW": 3.80227121749,
+          "reacting_route_fraction": 3.83812086781e-05,
           "stack_T_C": 150.0
         }
       },
@@ -404,7 +408,9 @@
           "fuel_lhv_kW": 10300.4518529,
           "max_energy_residual_kW": 6.36646291241e-12,
           "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 6.70752342558e-12,
           "min_irreversibility_kW": 4.15004674946,
+          "reacting_route_fraction": 3.92556091096e-05,
           "stack_T_C": 150.0
         }
       },
@@ -500,7 +506,9 @@
           "fuel_lhv_kW": 9437.26998075,
           "max_energy_residual_kW": 2.67164068646e-12,
           "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 3.58113538823e-12,
           "min_irreversibility_kW": 3.80227121749,
+          "reacting_route_fraction": 3.83812086781e-05,
           "stack_T_C": 578.973494127
         }
       }
@@ -663,7 +671,9 @@
           "fuel_lhv_kW": 9042.32062515,
           "max_energy_residual_kW": 2.18915374717e-09,
           "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 2.16891749005e-09,
           "min_irreversibility_kW": 0.333725270477,
+          "reacting_route_fraction": 4.41125271299e-06,
           "stack_T_C": 138.344832072
         }
       },
@@ -783,7 +793,9 @@
           "fuel_lhv_kW": 9042.32062515,
           "max_energy_residual_kW": 3.63797880709e-12,
           "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 2.95585778076e-12,
           "min_irreversibility_kW": 3.64314632541,
+          "reacting_route_fraction": 4.41125271299e-06,
           "stack_T_C": 150.0
         }
       },
@@ -911,7 +923,9 @@
           "fuel_lhv_kW": 10300.4518529,
           "max_energy_residual_kW": 1.81898940355e-12,
           "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 6.13908923697e-12,
           "min_irreversibility_kW": 4.15004674946,
+          "reacting_route_fraction": 4.56331630207e-06,
           "stack_T_C": 150.0
         }
       },
@@ -1007,7 +1021,9 @@
           "fuel_lhv_kW": 9042.32062515,
           "max_energy_residual_kW": 3.63797880709e-12,
           "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 1.76214598469e-12,
           "min_irreversibility_kW": 3.64314632541,
+          "reacting_route_fraction": 4.41125271299e-06,
           "stack_T_C": 580.153702869
         }
       }

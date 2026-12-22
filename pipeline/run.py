@@ -16,7 +16,9 @@ from pipeline.calibration import REPO_ROOT, run_calibration
 from pipeline.export import write_checksums, write_csv, write_json
 from pipeline.figures import exergy_figure, payback_figure, sweep_figure
 from pipeline.scenarios import PlantResult, component_table
+from pipeline.verification_report import build_verification_report
 from pipeline.sweeps import (
+    REFERENCE_AMBIENTS,
     RELATIVE_HUMIDITY,
     ROW_COLUMNS,
     SCENARIOS,
@@ -26,7 +28,6 @@ from pipeline.sweeps import (
     sweep_all,
 )
 
-REFERENCE_AMBIENTS_C = (30.0, 38.0)
 SWEEP_FILES = {
     "ambient_C": "sweeps_ambient",
     "pressure_ratio": "sweeps_pressure_ratio",
@@ -66,7 +67,7 @@ def scenario_record(r: PlantResult) -> dict:
 def build_reference_cases() -> dict:
     """Base results of every scenario at the reference ambients."""
     out = {}
-    for ambient in REFERENCE_AMBIENTS_C:
+    for ambient in REFERENCE_AMBIENTS:
         inp = case_inputs(ambient_c=ambient)
         out[f"{ambient:g}C"] = {
             "ambient_C": ambient,
@@ -103,7 +104,7 @@ def build_economics() -> dict:
         {"gas_usd_per_mmbtu": 3.5, "diesel_usd_per_l": 0.9, "diesel_hours_percent": 5.0},
     ]
     result["test_vectors"] = vectors
-    for ambient in REFERENCE_AMBIENTS_C:
+    for ambient in REFERENCE_AMBIENTS:
         inp = case_inputs(ambient_c=ambient)
         plants = {k: run_scenario(k, inp) for k in SCENARIOS}
         case = {"scenarios": {}, "retrofits": {}, "vectors": []}
@@ -156,6 +157,8 @@ def run(out: Path) -> None:
     write_json(out / "sweeps.json", sweeps)
     for variable, rows in sweeps.items():
         write_csv(out / f"{SWEEP_FILES[variable]}.csv", rows, ROW_COLUMNS)
+
+    write_json(out / "verification.json", build_verification_report(sweeps))
 
     economics = build_economics()
     write_json(out / "economics.json", economics)

@@ -320,11 +320,16 @@ def _cchp_at_inlet(
             "condensate_kg_s": cond.m_dot if cond else 0.0,
             "iac_latent_kW": coil.latent_kW if coil else 0.0,
             "iac_sensible_kW": coil.sensible_kW if coil else 0.0,
-            "dew_point_C": dew_point(inp.T_amb, inp.P_amb, _rel_humidity(inp)) - 273.15,
+            "dew_point_C": _dew_point_c(inp),
             "W_gas_turbine_net_kW": core.W_net,
         },
     )
     return plant, q_ext
+
+
+def _dew_point_c(inp: GasTurbineInputs) -> float | None:
+    d = dew_point(inp.T_amb, inp.P_amb, _rel_humidity(inp))
+    return None if d is None else d - 273.15
 
 
 def _rel_humidity(inp: GasTurbineInputs) -> float:
