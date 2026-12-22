@@ -1,0 +1,262 @@
+{
+  "all_gates_pass": true,
+  "limits": {
+    "energy_residual_kW": 1e-06,
+    "irreversibility_floor_kW": 1e-06,
+    "mass_residual_kg_s": 1e-09,
+    "route_difference_non_reacting_kW": 1e-06,
+    "route_difference_reacting_fraction": 0.0002
+  },
+  "method": "Every sweep point and every reference case is solved and each component is checked for mass and energy closure and for non-negative irreversibility by both the exergy-balance and the entropy-generation route.",
+  "per_scenario": {
+    "CCGT": {
+      "all_gates_pass": true,
+      "min_irreversibility_kW": 0.265536792487,
+      "points_checked": 38,
+      "points_feasible": 38,
+      "worst_energy_residual_kW": 8.21273715701e-09,
+      "worst_mass_residual_kg_s": 1.7763568394e-15,
+      "worst_route_difference_non_reacting_kW": 8.1964230958e-09,
+      "worst_route_difference_reacting_fraction": 8.4457206673e-05
+    },
+    "CCHP": {
+      "all_gates_pass": true,
+      "min_irreversibility_kW": 3.18766326666,
+      "points_checked": 38,
+      "points_feasible": 38,
+      "worst_energy_residual_kW": 8.64019966684e-12,
+      "worst_mass_residual_kg_s": 1.7763568394e-15,
+      "worst_route_difference_non_reacting_kW": 7.50333128963e-12,
+      "worst_route_difference_reacting_fraction": 8.4457206673e-05
+    },
+    "CCHP+IAC": {
+      "all_gates_pass": true,
+      "min_irreversibility_kW": 1.6635945038,
+      "points_checked": 38,
+      "points_feasible": 38,
+      "worst_energy_residual_kW": 7.27595761418e-12,
+      "worst_mass_residual_kg_s": 3.5527136788e-15,
+      "worst_route_difference_non_reacting_kW": 1.21485044247e-11,
+      "worst_route_difference_reacting_fraction": 8.51234188187e-05
+    },
+    "OCGT": {
+      "all_gates_pass": true,
+      "min_irreversibility_kW": 3.18766326666,
+      "points_checked": 38,
+      "points_feasible": 38,
+      "worst_energy_residual_kW": 7.56017470849e-12,
+      "worst_mass_residual_kg_s": 1.7763568394e-15,
+      "worst_route_difference_non_reacting_kW": 7.50333128963e-12,
+      "worst_route_difference_reacting_fraction": 8.4457206673e-05
+    }
+  },
+  "reference_case_components_38C": {
+    "CCGT": {
+      "HRSG": {
+        "energy_residual_kW": 7.27595761418e-12,
+        "irreversibility_balance_kW": 583.059762497,
+        "irreversibility_entropy_kW": 583.059762497,
+        "mass_residual_kg_s": 0.0
+      },
+      "air compressor": {
+        "energy_residual_kW": 1.53477230924e-12,
+        "irreversibility_balance_kW": 342.162840537,
+        "irreversibility_entropy_kW": 342.162840537,
+        "mass_residual_kg_s": 0.0
+      },
+      "combustor": {
+        "energy_residual_kW": 1.13686837722e-13,
+        "irreversibility_balance_kW": 3304.39200052,
+        "irreversibility_entropy_kW": 3304.44908267,
+        "mass_residual_kg_s": 0.0
+      },
+      "condenser": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 83.1178401234,
+        "irreversibility_entropy_kW": 83.1178401234,
+        "mass_residual_kg_s": 0.0
+      },
+      "feed pump": {
+        "energy_residual_kW": 2.91038304567e-11,
+        "irreversibility_balance_kW": 1.54925668836,
+        "irreversibility_entropy_kW": 1.54925668839,
+        "mass_residual_kg_s": 0.0
+      },
+      "feed pump motor": {
+        "energy_residual_kW": 3.33066907388e-16,
+        "irreversibility_balance_kW": 0.333725270477,
+        "irreversibility_entropy_kW": 0.333725270477,
+        "mass_residual_kg_s": 0
+      },
+      "fuel compressor": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 9.60531148643,
+        "irreversibility_entropy_kW": 9.60531148643,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor motor": {
+        "energy_residual_kW": 3.10862446895e-15,
+        "irreversibility_balance_kW": 3.64314632541,
+        "irreversibility_entropy_kW": 3.64314632541,
+        "mass_residual_kg_s": 0
+      },
+      "gas turbine": {
+        "energy_residual_kW": 3.63797880709e-12,
+        "irreversibility_balance_kW": 424.378526752,
+        "irreversibility_entropy_kW": 424.378526752,
+        "mass_residual_kg_s": 0.0
+      },
+      "mechanical and generator": {
+        "energy_residual_kW": 2.84217094304e-14,
+        "irreversibility_balance_kW": 97.6175917788,
+        "irreversibility_entropy_kW": 97.6175917788,
+        "mass_residual_kg_s": 0
+      },
+      "steam turbine": {
+        "energy_residual_kW": 2.16641637962e-09,
+        "irreversibility_balance_kW": 383.584357599,
+        "irreversibility_entropy_kW": 383.584357602,
+        "mass_residual_kg_s": 0.0
+      },
+      "steam turbine generator": {
+        "energy_residual_kW": 1.06581410364e-13,
+        "irreversibility_balance_kW": 62.7562973783,
+        "irreversibility_entropy_kW": 62.7562973783,
+        "mass_residual_kg_s": 0
+      }
+    },
+    "CCHP": {
+      "absorption chiller": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 1975.93772785,
+        "irreversibility_entropy_kW": 1975.93772785,
+        "mass_residual_kg_s": 0.0
+      },
+      "air compressor": {
+        "energy_residual_kW": 1.53477230924e-12,
+        "irreversibility_balance_kW": 342.162840537,
+        "irreversibility_entropy_kW": 342.162840537,
+        "mass_residual_kg_s": 0.0
+      },
+      "combustor": {
+        "energy_residual_kW": 1.13686837722e-13,
+        "irreversibility_balance_kW": 3304.39200052,
+        "irreversibility_entropy_kW": 3304.44908267,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 9.60531148643,
+        "irreversibility_entropy_kW": 9.60531148643,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor motor": {
+        "energy_residual_kW": 3.10862446895e-15,
+        "irreversibility_balance_kW": 3.64314632541,
+        "irreversibility_entropy_kW": 3.64314632541,
+        "mass_residual_kg_s": 0
+      },
+      "gas turbine": {
+        "energy_residual_kW": 3.63797880709e-12,
+        "irreversibility_balance_kW": 424.378526752,
+        "irreversibility_entropy_kW": 424.378526752,
+        "mass_residual_kg_s": 0.0
+      },
+      "mechanical and generator": {
+        "energy_residual_kW": 2.84217094304e-14,
+        "irreversibility_balance_kW": 97.6175917788,
+        "irreversibility_entropy_kW": 97.6175917788,
+        "mass_residual_kg_s": 0
+      }
+    },
+    "CCHP+IAC": {
+      "absorption chiller": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 2117.58725256,
+        "irreversibility_entropy_kW": 2117.58725256,
+        "mass_residual_kg_s": 0.0
+      },
+      "air compressor": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 368.142417877,
+        "irreversibility_entropy_kW": 368.142417877,
+        "mass_residual_kg_s": 0.0
+      },
+      "combustor": {
+        "energy_residual_kW": 2.84217094304e-14,
+        "irreversibility_balance_kW": 3883.31452184,
+        "irreversibility_entropy_kW": 3883.37954629,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 10.9417761877,
+        "irreversibility_entropy_kW": 10.9417761877,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor motor": {
+        "energy_residual_kW": 2.6645352591e-15,
+        "irreversibility_balance_kW": 4.15004674946,
+        "irreversibility_entropy_kW": 4.15004674946,
+        "mass_residual_kg_s": 0
+      },
+      "gas turbine": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 459.507188914,
+        "irreversibility_entropy_kW": 459.507188914,
+        "mass_residual_kg_s": 0.0
+      },
+      "inlet air cooler": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 41.9307653303,
+        "irreversibility_entropy_kW": 41.9307653303,
+        "mass_residual_kg_s": 0.0
+      },
+      "mechanical and generator": {
+        "energy_residual_kW": 9.94759830064e-14,
+        "irreversibility_balance_kW": 117.276102426,
+        "irreversibility_entropy_kW": 117.276102426,
+        "mass_residual_kg_s": 0
+      }
+    },
+    "OCGT": {
+      "air compressor": {
+        "energy_residual_kW": 1.53477230924e-12,
+        "irreversibility_balance_kW": 342.162840537,
+        "irreversibility_entropy_kW": 342.162840537,
+        "mass_residual_kg_s": 0.0
+      },
+      "combustor": {
+        "energy_residual_kW": 1.13686837722e-13,
+        "irreversibility_balance_kW": 3304.39200052,
+        "irreversibility_entropy_kW": 3304.44908267,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor": {
+        "energy_residual_kW": 0.0,
+        "irreversibility_balance_kW": 9.60531148643,
+        "irreversibility_entropy_kW": 9.60531148643,
+        "mass_residual_kg_s": 0.0
+      },
+      "fuel compressor motor": {
+        "energy_residual_kW": 3.10862446895e-15,
+        "irreversibility_balance_kW": 3.64314632541,
+        "irreversibility_entropy_kW": 3.64314632541,
+        "mass_residual_kg_s": 0
+      },
+      "gas turbine": {
+        "energy_residual_kW": 3.63797880709e-12,
+        "irreversibility_balance_kW": 424.378526752,
+        "irreversibility_entropy_kW": 424.378526752,
+        "mass_residual_kg_s": 0.0
+      },
+      "mechanical and generator": {
+        "energy_residual_kW": 2.84217094304e-14,
+        "irreversibility_balance_kW": 97.6175917788,
+        "irreversibility_entropy_kW": 97.6175917788,
+        "mass_residual_kg_s": 0
+      }
+    }
+  },
+  "total_points_checked": 152
+}

@@ -1,0 +1,1032 @@
+{
+  "30C": {
+    "ambient_C": 30.0,
+    "relative_humidity": 0.65,
+    "scenarios": {
+      "CCGT": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 91.0913120286,
+            "exergy_in_kW": 3834.66011677,
+            "exergy_out_kW": 3493.04221221,
+            "irreversibility_kW": 341.617904568,
+            "share_of_fuel_exergy_percent": 3.48073136101
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.9012105606,
+            "exergy_in_kW": 9886.78696982,
+            "exergy_out_kW": 9877.0198684,
+            "irreversibility_kW": 9.76710142047,
+            "share_of_fuel_exergy_percent": 0.0995166112954
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 76.0454243497,
+            "exergy_out_kW": 72.2431531322,
+            "irreversibility_kW": 3.80227121749,
+            "share_of_fuel_exergy_percent": 0.0387411915266
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 74.5277789139,
+            "exergy_in_kW": 13370.0620806,
+            "exergy_out_kW": 9964.41030809,
+            "irreversibility_kW": 3405.65177252,
+            "share_of_fuel_exergy_percent": 34.700051639
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.735649389,
+            "exergy_in_kW": 9964.41030809,
+            "exergy_out_kW": 9539.49291623,
+            "irreversibility_kW": 424.917391856,
+            "share_of_fuel_exergy_percent": 4.32946655282
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2598.03236696,
+            "exergy_out_kW": 2494.11107228,
+            "irreversibility_kW": 103.921294678,
+            "share_of_fuel_exergy_percent": 1.05884997428
+          },
+          {
+            "component": "HRSG",
+            "exergetic_efficiency_percent": 82.2562612472,
+            "exergy_in_kW": 3266.32813072,
+            "exergy_out_kW": 2686.75940039,
+            "irreversibility_kW": 579.568730325,
+            "share_of_fuel_exergy_percent": 5.90520294321
+          },
+          {
+            "component": "steam turbine",
+            "exergetic_efficiency_percent": 83.4233225127,
+            "exergy_in_kW": 2300.27404839,
+            "exergy_out_kW": 1918.96503806,
+            "irreversibility_kW": 381.309010325,
+            "share_of_fuel_exergy_percent": 3.88514247271
+          },
+          {
+            "component": "condenser",
+            "exergetic_efficiency_percent": 42.8626535848,
+            "exergy_in_kW": 318.242080889,
+            "exergy_out_kW": 136.407000693,
+            "irreversibility_kW": 181.835080196,
+            "share_of_fuel_exergy_percent": 1.85271046309
+          },
+          {
+            "component": "feed pump",
+            "exergetic_efficiency_percent": 98.920765021,
+            "exergy_in_kW": 142.884895354,
+            "exergy_out_kW": 141.342831583,
+            "irreversibility_kW": 1.54206377035,
+            "share_of_fuel_exergy_percent": 0.0157120269586
+          },
+          {
+            "component": "steam turbine generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 1600.72295717,
+            "exergy_out_kW": 1536.69403889,
+            "irreversibility_kW": 64.0289182869,
+            "share_of_fuel_exergy_percent": 0.652388124021
+          },
+          {
+            "component": "feed pump motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 6.81883648531,
+            "exergy_out_kW": 6.47789466105,
+            "irreversibility_kW": 0.340941824266,
+            "share_of_fuel_exergy_percent": 0.00347384280547
+          },
+          {
+            "component": "stack loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 386.485352007,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 3.93788401403
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 18.1848666344,
+          "destruction_total": 5498.30248099,
+          "fuel_chemical": 9782.44660115,
+          "fuel_physical": 32.0972155329,
+          "loss_other": 0.0,
+          "loss_stack_chemical": 181.842321201,
+          "loss_stack_physical": 204.643030806,
+          "residual": -1.13686837722e-13,
+          "residual_entropy_route": -0.513159143307,
+          "useful_cooling": 0.0,
+          "useful_work": 3947.94085033
+        },
+        "exergy_efficiency_fuel_basis_percent": 40.2254136725,
+        "extras": {
+          "T_exhaust_C": 578.973494127,
+          "W_gas_turbine_net_kW": 2418.06564793,
+          "W_steam_turbine_net_kW": 1529.8752024,
+          "hrsg_sections_kW": {
+            "economiser": 1313.35600532,
+            "evaporator": 2889.15803544,
+            "superheater": 1248.36444059
+          },
+          "pinch_actual_K": 15.0,
+          "stack_T_C": 138.672243542,
+          "stack_clamped": false,
+          "steam_T_C": 553.973494127,
+          "steam_flow_kg_s": 1.60970659705,
+          "steam_turbine_exit_quality": -1.0
+        },
+        "flags": [],
+        "kind": "CCGT",
+        "metrics": {
+          "Q_cool_useful_kW": 0.0,
+          "T_exhaust_C": 578.973494127,
+          "W_gas_turbine_kW": 2418.06564793,
+          "W_net_kW": 3947.94085033,
+          "W_steam_kW": 1529.8752024,
+          "air_flow_kg_s": 10.8059768452,
+          "closure_passes": true,
+          "eta_exergy_percent": 40.1510198997,
+          "eta_thermal_percent": 41.8335054351,
+          "euf_percent": 41.8335054351,
+          "fuel_lhv_kW": 9437.26998075,
+          "max_energy_residual_kW": 5.52063283976e-10,
+          "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 5.25687937625e-10,
+          "min_irreversibility_kW": 0.340941824266,
+          "reacting_route_fraction": 3.83812086781e-05,
+          "stack_T_C": 138.672243542
+        }
+      },
+      "CCHP": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 91.0913120286,
+            "exergy_in_kW": 3834.66011677,
+            "exergy_out_kW": 3493.04221221,
+            "irreversibility_kW": 341.617904568,
+            "share_of_fuel_exergy_percent": 3.48073136101
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.9012105606,
+            "exergy_in_kW": 9886.78696982,
+            "exergy_out_kW": 9877.0198684,
+            "irreversibility_kW": 9.76710142047,
+            "share_of_fuel_exergy_percent": 0.0995166112954
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 76.0454243497,
+            "exergy_out_kW": 72.2431531322,
+            "irreversibility_kW": 3.80227121749,
+            "share_of_fuel_exergy_percent": 0.0387411915266
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 74.5277789139,
+            "exergy_in_kW": 13370.0620806,
+            "exergy_out_kW": 9964.41030809,
+            "irreversibility_kW": 3405.65177252,
+            "share_of_fuel_exergy_percent": 34.700051639
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.735649389,
+            "exergy_in_kW": 9964.41030809,
+            "exergy_out_kW": 9539.49291623,
+            "irreversibility_kW": 424.917391856,
+            "share_of_fuel_exergy_percent": 4.32946655282
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2598.03236696,
+            "exergy_out_kW": 2494.11107228,
+            "irreversibility_kW": 103.921294678,
+            "share_of_fuel_exergy_percent": 1.05884997428
+          },
+          {
+            "component": "absorption chiller",
+            "exergetic_efficiency_percent": 27.7370489807,
+            "exergy_in_kW": 3124.98529913,
+            "exergy_out_kW": 866.77870306,
+            "irreversibility_kW": 2258.20659607,
+            "share_of_fuel_exergy_percent": 23.0087779753
+          },
+          {
+            "component": "stack loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 423.127019586,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 4.31122452035
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 18.1848666344,
+          "destruction_total": 6547.88433233,
+          "fuel_chemical": 9782.44660115,
+          "fuel_physical": 32.0972155329,
+          "loss_other": 0.0,
+          "loss_stack_chemical": 181.842321201,
+          "loss_stack_physical": 241.284698385,
+          "residual": -6.8212102633e-13,
+          "residual_entropy_route": -0.513159142757,
+          "useful_cooling": 443.651683475,
+          "useful_work": 2418.06564793
+        },
+        "exergy_efficiency_fuel_basis_percent": 29.1579250636,
+        "extras": {
+          "Q_heat_useful": 0.0,
+          "T_exhaust_C": 578.973494127,
+          "W_gas_turbine_net_kW": 2418.06564793,
+          "condensate_kg_s": 0.0,
+          "cooling_iac_kW": 0.0,
+          "cooling_total_kW": 6114.62478643,
+          "cooling_useful_kW": 6114.62478643,
+          "dew_point_C": 22.7006222738,
+          "driving_heat_kW": 5317.06503168,
+          "electric_equivalent_of_cooling_kW": 1747.03565327,
+          "gas_turbine_air_flow_kg_s": 10.8059768452,
+          "heat_rejected_kW": 11431.6898181,
+          "heating_useful_kW": 0.0,
+          "iac_latent_kW": 0.0,
+          "iac_sensible_kW": 0.0,
+          "inlet_T_C": 30.0,
+          "stack_T_C": 150.0
+        },
+        "flags": [],
+        "kind": "CCHP",
+        "metrics": {
+          "Q_cool_useful_kW": 6114.62478643,
+          "T_exhaust_C": 578.973494127,
+          "W_gas_turbine_kW": 2418.06564793,
+          "W_net_kW": 2418.06564793,
+          "W_steam_kW": 0.0,
+          "air_flow_kg_s": 10.8059768452,
+          "closure_passes": true,
+          "eta_exergy_percent": 29.1039997499,
+          "eta_thermal_percent": 25.6225121551,
+          "euf_percent": 90.4148175453,
+          "fuel_lhv_kW": 9437.26998075,
+          "max_energy_residual_kW": 3.63797880709e-12,
+          "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 3.58113538823e-12,
+          "min_irreversibility_kW": 3.80227121749,
+          "reacting_route_fraction": 3.83812086781e-05,
+          "stack_T_C": 150.0
+        }
+      },
+      "CCHP+IAC": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 90.6744102828,
+            "exergy_in_kW": 3846.15978834,
+            "exergy_out_kW": 3487.48270662,
+            "irreversibility_kW": 358.677081727,
+            "share_of_fuel_exergy_percent": 3.34829421409
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.9012105606,
+            "exergy_in_kW": 10791.0840074,
+            "exergy_out_kW": 10780.423556,
+            "irreversibility_kW": 10.6604513942,
+            "share_of_fuel_exergy_percent": 0.0995166112954
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 83.0009349892,
+            "exergy_out_kW": 78.8508882397,
+            "irreversibility_kW": 4.15004674946,
+            "share_of_fuel_exergy_percent": 0.0387411915266
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 73.4490103599,
+            "exergy_in_kW": 14267.9062626,
+            "exergy_out_kW": 10479.635949,
+            "irreversibility_kW": 3788.27031363,
+            "share_of_fuel_exergy_percent": 35.3639644648
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.727974056,
+            "exergy_in_kW": 10479.635949,
+            "exergy_out_kW": 10031.9431824,
+            "irreversibility_kW": 447.692766573,
+            "share_of_fuel_exergy_percent": 4.17926646662
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2931.90256066,
+            "exergy_out_kW": 2814.62645823,
+            "irreversibility_kW": 117.276102426,
+            "share_of_fuel_exergy_percent": 1.09478669034
+          },
+          {
+            "component": "inlet air cooler",
+            "exergetic_efficiency_percent": 67.389363195,
+            "exergy_in_kW": 45.9066552579,
+            "exergy_out_kW": 30.9362026424,
+            "irreversibility_kW": 14.9704526155,
+            "share_of_fuel_exergy_percent": 0.139750997285
+          },
+          {
+            "component": "absorption chiller",
+            "exergetic_efficiency_percent": 27.6452556706,
+            "exergy_in_kW": 3278.29822734,
+            "exergy_out_kW": 906.293926593,
+            "irreversibility_kW": 2372.00430074,
+            "share_of_fuel_exergy_percent": 22.1429488545
+          },
+          {
+            "component": "stack loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 446.607997122,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 4.16914001175
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 19.3362282202,
+          "destruction_total": 7113.70151586,
+          "fuel_chemical": 10677.2001251,
+          "fuel_physical": 35.0329940633,
+          "loss_other": 6.51880868891,
+          "loss_stack_chemical": 186.129712113,
+          "loss_stack_physical": 253.959476319,
+          "residual": -1.70530256582e-13,
+          "residual_entropy_route": -0.560095351051,
+          "useful_cooling": 439.634311122,
+          "useful_work": 2731.62552324
+        },
+        "exergy_efficiency_fuel_basis_percent": 29.6040965418,
+        "extras": {
+          "Q_heat_useful": 0.0,
+          "T_exhaust_C": 578.455717442,
+          "W_gas_turbine_net_kW": 2731.62552324,
+          "condensate_kg_s": 0.0767490128862,
+          "cooling_iac_kW": 366.206638681,
+          "cooling_total_kW": 6425.46203178,
+          "cooling_useful_kW": 6059.2553931,
+          "dew_point_C": 22.7006222738,
+          "driving_heat_kW": 5587.35828851,
+          "electric_equivalent_of_cooling_kW": 1731.2158266,
+          "gas_turbine_air_flow_kg_s": 11.4134003856,
+          "heat_rejected_kW": 12012.8203203,
+          "heating_useful_kW": 0.0,
+          "iac_latent_kW": 191.347802888,
+          "iac_sensible_kW": 174.858835793,
+          "inlet_T_C": 15.0,
+          "stack_T_C": 150.0
+        },
+        "flags": [],
+        "kind": "CCHP+IAC",
+        "metrics": {
+          "Q_cool_useful_kW": 6059.2553931,
+          "T_exhaust_C": 578.455717442,
+          "W_gas_turbine_kW": 2731.62552324,
+          "W_net_kW": 2731.62552324,
+          "W_steam_kW": 0.0,
+          "air_flow_kg_s": 11.4134003856,
+          "closure_passes": true,
+          "eta_exergy_percent": 29.5507556418,
+          "eta_thermal_percent": 26.5194727596,
+          "euf_percent": 85.34461441,
+          "fuel_lhv_kW": 10300.4518529,
+          "max_energy_residual_kW": 6.36646291241e-12,
+          "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 6.70752342558e-12,
+          "min_irreversibility_kW": 4.15004674946,
+          "reacting_route_fraction": 3.92556091096e-05,
+          "stack_T_C": 150.0
+        }
+      },
+      "OCGT": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 91.0913120286,
+            "exergy_in_kW": 3834.66011677,
+            "exergy_out_kW": 3493.04221221,
+            "irreversibility_kW": 341.617904568,
+            "share_of_fuel_exergy_percent": 3.48073136101
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.9012105606,
+            "exergy_in_kW": 9886.78696982,
+            "exergy_out_kW": 9877.0198684,
+            "irreversibility_kW": 9.76710142047,
+            "share_of_fuel_exergy_percent": 0.0995166112954
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 76.0454243497,
+            "exergy_out_kW": 72.2431531322,
+            "irreversibility_kW": 3.80227121749,
+            "share_of_fuel_exergy_percent": 0.0387411915266
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 74.5277789139,
+            "exergy_in_kW": 13370.0620806,
+            "exergy_out_kW": 9964.41030809,
+            "irreversibility_kW": 3405.65177252,
+            "share_of_fuel_exergy_percent": 34.700051639
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.735649389,
+            "exergy_in_kW": 9964.41030809,
+            "exergy_out_kW": 9539.49291623,
+            "irreversibility_kW": 424.917391856,
+            "share_of_fuel_exergy_percent": 4.32946655282
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2598.03236696,
+            "exergy_out_kW": 2494.11107228,
+            "irreversibility_kW": 103.921294678,
+            "share_of_fuel_exergy_percent": 1.05884997428
+          },
+          {
+            "component": "exhaust loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 3124.98529913,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 31.8403520072
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 18.1848666344,
+          "destruction_total": 4289.67773626,
+          "fuel_chemical": 9782.44660115,
+          "fuel_physical": 32.0972155329,
+          "loss_other": 0.0,
+          "loss_stack_chemical": 181.842321201,
+          "loss_stack_physical": 2943.14297793,
+          "residual": -4.54747350886e-13,
+          "residual_entropy_route": -0.513159142758,
+          "useful_cooling": 0.0,
+          "useful_work": 2418.06564793
+        },
+        "exergy_efficiency_fuel_basis_percent": 24.6375755521,
+        "extras": {
+          "T_exhaust_C": 578.973494127
+        },
+        "flags": [],
+        "kind": "OCGT",
+        "metrics": {
+          "Q_cool_useful_kW": 0.0,
+          "T_exhaust_C": 578.973494127,
+          "W_gas_turbine_kW": 2418.06564793,
+          "W_net_kW": 2418.06564793,
+          "W_steam_kW": 0.0,
+          "air_flow_kg_s": 10.8059768452,
+          "closure_passes": true,
+          "eta_exergy_percent": 24.5920102731,
+          "eta_thermal_percent": 25.6225121551,
+          "euf_percent": 25.6225121551,
+          "fuel_lhv_kW": 9437.26998075,
+          "max_energy_residual_kW": 2.67164068646e-12,
+          "max_mass_residual_kg_s": 1.7763568394e-15,
+          "max_route_difference_kW": 3.58113538823e-12,
+          "min_irreversibility_kW": 3.80227121749,
+          "reacting_route_fraction": 3.83812086781e-05,
+          "stack_T_C": 578.973494127
+        }
+      }
+    }
+  },
+  "38C": {
+    "ambient_C": 38.0,
+    "relative_humidity": 0.65,
+    "scenarios": {
+      "CCGT": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 91.0382710175,
+            "exergy_in_kW": 3818.0449465,
+            "exergy_out_kW": 3475.88210596,
+            "irreversibility_kW": 342.162840537,
+            "share_of_fuel_exergy_percent": 3.63823989416
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.8986123258,
+            "exergy_in_kW": 9473.84538188,
+            "exergy_out_kW": 9464.2400704,
+            "irreversibility_kW": 9.60531148643,
+            "share_of_fuel_exergy_percent": 0.102133906157
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 72.8629265082,
+            "exergy_out_kW": 69.2197801828,
+            "irreversibility_kW": 3.64314632541,
+            "share_of_fuel_exergy_percent": 0.0387378134941
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 74.4639814409,
+            "exergy_in_kW": 12940.1221764,
+            "exergy_out_kW": 9635.73017584,
+            "irreversibility_kW": 3304.39200052,
+            "share_of_fuel_exergy_percent": 35.1358165701
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.5957823745,
+            "exergy_in_kW": 9635.73017584,
+            "exergy_out_kW": 9211.35164909,
+            "irreversibility_kW": 424.378526752,
+            "share_of_fuel_exergy_percent": 4.51244467058
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2440.43979447,
+            "exergy_out_kW": 2342.82220269,
+            "irreversibility_kW": 97.6175917788,
+            "share_of_fuel_exergy_percent": 1.03797424707
+          },
+          {
+            "component": "HRSG",
+            "exergetic_efficiency_percent": 81.6563020936,
+            "exergy_in_kW": 3178.52902655,
+            "exergy_out_kW": 2595.46926405,
+            "irreversibility_kW": 583.059762497,
+            "share_of_fuel_exergy_percent": 6.19971264344
+          },
+          {
+            "component": "steam turbine",
+            "exergetic_efficiency_percent": 82.9482720455,
+            "exergy_in_kW": 2249.53364623,
+            "exergy_out_kW": 1865.94928863,
+            "irreversibility_kW": 383.584357599,
+            "share_of_fuel_exergy_percent": 4.07867759808
+          },
+          {
+            "component": "condenser",
+            "exergetic_efficiency_percent": 72.0181385363,
+            "exergy_in_kW": 297.041854171,
+            "exergy_out_kW": 213.924014048,
+            "irreversibility_kW": 83.1178401234,
+            "share_of_fuel_exergy_percent": 0.883797438022
+          },
+          {
+            "component": "feed pump",
+            "exergetic_efficiency_percent": 99.2966389867,
+            "exergy_in_kW": 220.264794187,
+            "exergy_out_kW": 218.715537498,
+            "irreversibility_kW": 1.54925668836,
+            "share_of_fuel_exergy_percent": 0.0164733478393
+          },
+          {
+            "component": "steam turbine generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 1568.90743446,
+            "exergy_out_kW": 1506.15113708,
+            "irreversibility_kW": 62.7562973783,
+            "share_of_fuel_exergy_percent": 0.667291820389
+          },
+          {
+            "component": "feed pump motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 6.67450540954,
+            "exergy_out_kW": 6.34078013906,
+            "irreversibility_kW": 0.333725270477,
+            "share_of_fuel_exergy_percent": 0.00354852265907
+          },
+          {
+            "component": "stack loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 345.93561782,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 3.67835608212
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 6.94658093149,
+          "destruction_total": 5296.20065696,
+          "fuel_chemical": 9373.05161836,
+          "fuel_physical": 31.57398334,
+          "loss_other": 0.0,
+          "loss_stack_chemical": 173.573828106,
+          "loss_stack_physical": 172.361789714,
+          "residual": -9.66338120634e-13,
+          "residual_entropy_route": -0.0570821512502,
+          "useful_cooling": 0.0,
+          "useful_work": 3769.43590785
+        },
+        "exergy_efficiency_fuel_basis_percent": 40.0806588959,
+        "extras": {
+          "T_exhaust_C": 580.153702869,
+          "W_gas_turbine_net_kW": 2269.95927618,
+          "W_steam_turbine_net_kW": 1499.47663167,
+          "hrsg_sections_kW": {
+            "economiser": 1285.55682206,
+            "evaporator": 2828.00459845,
+            "superheater": 1226.13625491
+          },
+          "pinch_actual_K": 15.0,
+          "stack_T_C": 138.344832072,
+          "stack_clamped": false,
+          "steam_T_C": 555.153702869,
+          "steam_flow_kg_s": 1.57563470145,
+          "steam_turbine_exit_quality": -1.0
+        },
+        "flags": [],
+        "kind": "CCGT",
+        "metrics": {
+          "Q_cool_useful_kW": 0.0,
+          "T_exhaust_C": 580.153702869,
+          "W_gas_turbine_kW": 2269.95927618,
+          "W_net_kW": 3769.43590785,
+          "W_steam_kW": 1499.47663167,
+          "air_flow_kg_s": 10.4669987106,
+          "closure_passes": true,
+          "eta_exergy_percent": 40.0510757895,
+          "eta_thermal_percent": 41.6865986522,
+          "euf_percent": 41.6865986522,
+          "fuel_lhv_kW": 9042.32062515,
+          "max_energy_residual_kW": 2.18915374717e-09,
+          "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 2.16891749005e-09,
+          "min_irreversibility_kW": 0.333725270477,
+          "reacting_route_fraction": 4.41125271299e-06,
+          "stack_T_C": 138.344832072
+        }
+      },
+      "CCHP": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 91.0382710175,
+            "exergy_in_kW": 3818.0449465,
+            "exergy_out_kW": 3475.88210596,
+            "irreversibility_kW": 342.162840537,
+            "share_of_fuel_exergy_percent": 3.63823989416
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.8986123258,
+            "exergy_in_kW": 9473.84538188,
+            "exergy_out_kW": 9464.2400704,
+            "irreversibility_kW": 9.60531148643,
+            "share_of_fuel_exergy_percent": 0.102133906157
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 72.8629265082,
+            "exergy_out_kW": 69.2197801828,
+            "irreversibility_kW": 3.64314632541,
+            "share_of_fuel_exergy_percent": 0.0387378134941
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 74.4639814409,
+            "exergy_in_kW": 12940.1221764,
+            "exergy_out_kW": 9635.73017584,
+            "irreversibility_kW": 3304.39200052,
+            "share_of_fuel_exergy_percent": 35.1358165701
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.5957823745,
+            "exergy_in_kW": 9635.73017584,
+            "exergy_out_kW": 9211.35164909,
+            "irreversibility_kW": 424.378526752,
+            "share_of_fuel_exergy_percent": 4.51244467058
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2440.43979447,
+            "exergy_out_kW": 2342.82220269,
+            "irreversibility_kW": 97.6175917788,
+            "share_of_fuel_exergy_percent": 1.03797424707
+          },
+          {
+            "component": "absorption chiller",
+            "exergetic_efficiency_percent": 33.2411405257,
+            "exergy_in_kW": 2959.81348905,
+            "exergy_out_kW": 983.875761194,
+            "irreversibility_kW": 1975.93772785,
+            "share_of_fuel_exergy_percent": 21.0102752788
+          },
+          {
+            "component": "stack loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 380.113587068,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 4.04177266769
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 6.94658093149,
+          "destruction_total": 6157.73714526,
+          "fuel_chemical": 9373.05161836,
+          "fuel_physical": 31.57398334,
+          "loss_other": 0.0,
+          "loss_stack_chemical": 173.573828106,
+          "loss_stack_physical": 206.539758962,
+          "residual": -3.41060513165e-13,
+          "residual_entropy_route": -0.0570821490595,
+          "useful_cooling": 603.762174126,
+          "useful_work": 2269.95927618
+        },
+        "exergy_efficiency_fuel_basis_percent": 30.556468402,
+        "extras": {
+          "Q_heat_useful": 0.0,
+          "T_exhaust_C": 580.153702869,
+          "W_gas_turbine_net_kW": 2269.95927618,
+          "condensate_kg_s": 0.0,
+          "cooling_iac_kW": 0.0,
+          "cooling_total_kW": 5986.13351731,
+          "cooling_useful_kW": 5986.13351731,
+          "dew_point_C": 30.2623219066,
+          "driving_heat_kW": 5205.33349331,
+          "electric_equivalent_of_cooling_kW": 1710.32386209,
+          "gas_turbine_air_flow_kg_s": 10.4669987106,
+          "heat_rejected_kW": 11191.4670106,
+          "heating_useful_kW": 0.0,
+          "iac_latent_kW": 0.0,
+          "iac_sensible_kW": 0.0,
+          "inlet_T_C": 38.0,
+          "stack_T_C": 150.0
+        },
+        "flags": [],
+        "kind": "CCHP",
+        "metrics": {
+          "Q_cool_useful_kW": 5986.13351731,
+          "T_exhaust_C": 580.153702869,
+          "W_gas_turbine_kW": 2269.95927618,
+          "W_net_kW": 2269.95927618,
+          "W_steam_kW": 0.0,
+          "air_flow_kg_s": 10.4669987106,
+          "closure_passes": true,
+          "eta_exergy_percent": 30.5339149989,
+          "eta_thermal_percent": 25.1037246995,
+          "euf_percent": 91.3050215287,
+          "fuel_lhv_kW": 9042.32062515,
+          "max_energy_residual_kW": 3.63797880709e-12,
+          "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 2.95585778076e-12,
+          "min_irreversibility_kW": 3.64314632541,
+          "reacting_route_fraction": 4.41125271299e-06,
+          "stack_T_C": 150.0
+        }
+      },
+      "CCHP+IAC": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 90.404088972,
+            "exergy_in_kW": 3836.45093003,
+            "exergy_out_kW": 3468.30851216,
+            "irreversibility_kW": 368.142417877,
+            "share_of_fuel_exergy_percent": 3.43635462055
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.8986123258,
+            "exergy_in_kW": 10792.0181404,
+            "exergy_out_kW": 10781.0763642,
+            "irreversibility_kW": 10.9417761877,
+            "share_of_fuel_exergy_percent": 0.102133906157
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 83.0009349892,
+            "exergy_out_kW": 78.8508882397,
+            "irreversibility_kW": 4.15004674946,
+            "share_of_fuel_exergy_percent": 0.0387378134941
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 72.7474936249,
+            "exergy_in_kW": 14249.3848764,
+            "exergy_out_kW": 10366.0703545,
+            "irreversibility_kW": 3883.31452184,
+            "share_of_fuel_exergy_percent": 36.2480527974
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.5671997855,
+            "exergy_in_kW": 10366.0703545,
+            "exergy_out_kW": 9906.56316562,
+            "irreversibility_kW": 459.507188914,
+            "share_of_fuel_exergy_percent": 4.28918150999
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2931.90256066,
+            "exergy_out_kW": 2814.62645823,
+            "irreversibility_kW": 117.276102426,
+            "share_of_fuel_exergy_percent": 1.09469123058
+          },
+          {
+            "component": "inlet air cooler",
+            "exergetic_efficiency_percent": 49.7644024483,
+            "exergy_in_kW": 83.4682324366,
+            "exergy_out_kW": 41.5374671063,
+            "irreversibility_kW": 41.9307653303,
+            "share_of_fuel_exergy_percent": 0.39139466736
+          },
+          {
+            "component": "absorption chiller",
+            "exergetic_efficiency_percent": 32.8372285249,
+            "exergy_in_kW": 3152.91821057,
+            "exergy_out_kW": 1035.33095801,
+            "irreversibility_kW": 2117.58725256,
+            "share_of_fuel_exergy_percent": 19.7662110813
+          },
+          {
+            "component": "stack loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 414.086986508,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 3.86521536312
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 7.70251380608,
+          "destruction_total": 7002.85007189,
+          "fuel_chemical": 10677.2001251,
+          "fuel_physical": 35.9671270994,
+          "loss_other": 26.8289314632,
+          "loss_stack_chemical": 164.360716949,
+          "loss_stack_physical": 222.897338095,
+          "residual": 7.95807864051e-13,
+          "residual_entropy_route": -0.0650244503041,
+          "useful_cooling": 572.307184331,
+          "useful_work": 2731.62552324
+        },
+        "exergy_efficiency_fuel_basis_percent": 30.8399246442,
+        "extras": {
+          "Q_heat_useful": 0.0,
+          "T_exhaust_C": 578.455717442,
+          "W_gas_turbine_net_kW": 2731.62552324,
+          "condensate_kg_s": 0.192626071392,
+          "cooling_iac_kW": 751.195962902,
+          "cooling_total_kW": 6425.46203178,
+          "cooling_useful_kW": 5674.26606888,
+          "dew_point_C": 30.2623219066,
+          "driving_heat_kW": 5587.35828851,
+          "electric_equivalent_of_cooling_kW": 1621.21887682,
+          "gas_turbine_air_flow_kg_s": 11.4134003856,
+          "heat_rejected_kW": 12012.8203203,
+          "heating_useful_kW": 0.0,
+          "iac_latent_kW": 483.056586876,
+          "iac_sensible_kW": 268.139376026,
+          "inlet_T_C": 15.0,
+          "stack_T_C": 150.0
+        },
+        "flags": [],
+        "kind": "CCHP+IAC",
+        "metrics": {
+          "Q_cool_useful_kW": 5674.26606888,
+          "T_exhaust_C": 578.455717442,
+          "W_gas_turbine_kW": 2731.62552324,
+          "W_net_kW": 2731.62552324,
+          "W_steam_kW": 0.0,
+          "air_flow_kg_s": 11.4134003856,
+          "closure_passes": true,
+          "eta_exergy_percent": 30.8177673985,
+          "eta_thermal_percent": 26.5194727596,
+          "euf_percent": 81.607017946,
+          "fuel_lhv_kW": 10300.4518529,
+          "max_energy_residual_kW": 1.81898940355e-12,
+          "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 6.13908923697e-12,
+          "min_irreversibility_kW": 4.15004674946,
+          "reacting_route_fraction": 4.56331630207e-06,
+          "stack_T_C": 150.0
+        }
+      },
+      "OCGT": {
+        "components": [
+          {
+            "component": "air compressor",
+            "exergetic_efficiency_percent": 91.0382710175,
+            "exergy_in_kW": 3818.0449465,
+            "exergy_out_kW": 3475.88210596,
+            "irreversibility_kW": 342.162840537,
+            "share_of_fuel_exergy_percent": 3.63823989416
+          },
+          {
+            "component": "fuel compressor",
+            "exergetic_efficiency_percent": 99.8986123258,
+            "exergy_in_kW": 9473.84538188,
+            "exergy_out_kW": 9464.2400704,
+            "irreversibility_kW": 9.60531148643,
+            "share_of_fuel_exergy_percent": 0.102133906157
+          },
+          {
+            "component": "fuel compressor motor",
+            "exergetic_efficiency_percent": 95.0,
+            "exergy_in_kW": 72.8629265082,
+            "exergy_out_kW": 69.2197801828,
+            "irreversibility_kW": 3.64314632541,
+            "share_of_fuel_exergy_percent": 0.0387378134941
+          },
+          {
+            "component": "combustor",
+            "exergetic_efficiency_percent": 74.4639814409,
+            "exergy_in_kW": 12940.1221764,
+            "exergy_out_kW": 9635.73017584,
+            "irreversibility_kW": 3304.39200052,
+            "share_of_fuel_exergy_percent": 35.1358165701
+          },
+          {
+            "component": "gas turbine",
+            "exergetic_efficiency_percent": 95.5957823745,
+            "exergy_in_kW": 9635.73017584,
+            "exergy_out_kW": 9211.35164909,
+            "irreversibility_kW": 424.378526752,
+            "share_of_fuel_exergy_percent": 4.51244467058
+          },
+          {
+            "component": "mechanical and generator",
+            "exergetic_efficiency_percent": 96.0,
+            "exergy_in_kW": 2440.43979447,
+            "exergy_out_kW": 2342.82220269,
+            "irreversibility_kW": 97.6175917788,
+            "share_of_fuel_exergy_percent": 1.03797424707
+          },
+          {
+            "component": "exhaust loss",
+            "exergetic_efficiency_percent": null,
+            "exergy_in_kW": 2959.81348905,
+            "exergy_out_kW": 0.0,
+            "irreversibility_kW": 0.0,
+            "share_of_fuel_exergy_percent": 31.4718906887
+          }
+        ],
+        "exergy_balance_kW": {
+          "air": 6.94658093149,
+          "destruction_total": 4181.7994174,
+          "fuel_chemical": 9373.05161836,
+          "fuel_physical": 31.57398334,
+          "loss_other": 0.0,
+          "loss_stack_chemical": 173.573828106,
+          "loss_stack_physical": 2786.23966094,
+          "residual": -4.54747350886e-13,
+          "residual_entropy_route": -0.0570821490624,
+          "useful_cooling": 0.0,
+          "useful_work": 2269.95927618
+        },
+        "exergy_efficiency_fuel_basis_percent": 24.1366256597,
+        "extras": {
+          "T_exhaust_C": 580.153702869
+        },
+        "flags": [],
+        "kind": "OCGT",
+        "metrics": {
+          "Q_cool_useful_kW": 0.0,
+          "T_exhaust_C": 580.153702869,
+          "W_gas_turbine_kW": 2269.95927618,
+          "W_net_kW": 2269.95927618,
+          "W_steam_kW": 0.0,
+          "air_flow_kg_s": 10.4669987106,
+          "closure_passes": true,
+          "eta_exergy_percent": 24.1188106741,
+          "eta_thermal_percent": 25.1037246995,
+          "euf_percent": 25.1037246995,
+          "fuel_lhv_kW": 9042.32062515,
+          "max_energy_residual_kW": 3.63797880709e-12,
+          "max_mass_residual_kg_s": 0.0,
+          "max_route_difference_kW": 1.76214598469e-12,
+          "min_irreversibility_kW": 3.64314632541,
+          "reacting_route_fraction": 4.41125271299e-06,
+          "stack_T_C": 580.153702869
+        }
+      }
+    }
+  }
+}
