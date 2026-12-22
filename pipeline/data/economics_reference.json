@@ -1,0 +1,27 @@
+{
+  "_note": "Parametric reference assumptions supplied by the project owner. They are not measured facts. Prices are USD. The gas price is applied on an LHV basis (LHV_CH4 = 50,009.66 kJ/kg). The NIST methane HHV of 55,500 kJ/kg is reference only and never enters a calculation.",
+  "label": "parametric reference assumption",
+  "operating_hours_per_year": {"value": 7000.0, "unit": "h/yr", "note": "about 80 % capacity factor; 7,000 / 8,760 = 79.9 %"},
+  "natural_gas": {
+    "price_usd_per_mmbtu": {"base": 4.50, "low": 3.50, "high": 6.00},
+    "co2_kg_per_kg_ch4": {"value": 2.743, "note": "stoichiometric CH4 combustion, about 54.85 kg CO2 per GJ LHV"}
+  },
+  "diesel_ago": {
+    "price_usd_per_litre": {"base": 1.00, "low": 0.90, "high": 1.15},
+    "lhv_mj_per_litre": {"value": 35.8},
+    "co2_kg_per_litre": {"value": 2.68, "note": "about 74.86 kg CO2 per GJ LHV"}
+  },
+  "capex_usd": {
+    "cchp_absorption_chiller": {"low": 900000.0, "high": 1400000.0, "note": "IAC coils are not costed; no value was supplied"},
+    "ccgt_hrsg_and_steam_turbine": {"low": 1800000.0, "high": 2500000.0}
+  },
+  "electric_chiller_reference_cop": {"value": 3.5},
+  "unit_conversions": {
+    "btu_it_in_joules": {"value": 1055.05585262, "source": "International Table Btu, NIST Special Publication 811"}
+  },
+  "modelling_choices": {
+    "diesel_efficiency": "Dual-fuel operation on AGO is assumed to have the same net output and efficiency as on gas.",
+    "capex_base": "The base case uses the midpoint of the CAPEX band.",
+    "cooling_value": "Useful cooling is valued as displaced electricity: cooling duty divided by the reference electric chiller COP, priced at the baseline levelised fuel cost. No electricity tariff is assumed."
+  }
+}
