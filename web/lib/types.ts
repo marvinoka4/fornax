@@ -127,6 +127,8 @@ export interface EconomicsFile {
     co2_kg_per_kg_ch4: number;
     co2_kg_per_litre_diesel: number;
     gj_per_mmbtu: number;
+    co2_kg_per_GJ_gas: number;
+    co2_kg_per_GJ_diesel: number;
     capex_usd: Record<string, { low: number; high: number }>;
     electric_chiller_cop: number;
     cooling_utilisation: { default: number; min: number; max: number };
