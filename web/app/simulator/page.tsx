@@ -1,9 +1,5 @@
-import { Card } from "@/components/Card";
+import { SimulatorView } from "@/components/SimulatorView";
 
 export default function Page() {
-  return (
-    <Card title="simulator">
-      <p className="text-muted">Coming in a later milestone.</p>
-    </Card>
-  );
+  return <SimulatorView />;
 }

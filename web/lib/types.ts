@@ -169,6 +169,7 @@ export interface SurrogateFile {
   metrics: string[];
   scenarios: Record<ScenarioKind, SurrogateMetrics>;
   relative_humidity: number;
+  base_point: { ambient_C: number; pressure_ratio: number; tit_C: number; load_factor: number };
   error: {
     limit_percent: number;
     max_percent: number;
