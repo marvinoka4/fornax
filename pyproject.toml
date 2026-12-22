@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fornax"
+version = "0.1.0"
+description = "Deterministic thermodynamic, exergy and exergoeconomic engine for 1 MW to 50 MW gas-fired power plants"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = ["coolprop", "numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
+
+[tool.setuptools]
+packages = ["pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]
+addopts = "-ra"
