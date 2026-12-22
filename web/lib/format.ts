@@ -15,3 +15,8 @@ export function formatScientific(x: number, digits = 2): string {
   if (x === 0) return "0";
   return x.toExponential(digits).replace("e", " x 10^").replace("^+", "^");
 }
+
+/** Engineering notation for residuals, for example 3.55e-15. */
+export function formatExp(x: number, digits = 2): string {
+  return x === 0 ? "0" : x.toExponential(digits);
+}
