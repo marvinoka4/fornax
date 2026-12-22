@@ -9,6 +9,7 @@ names or absolute paths are written.
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from pipeline import economics as eco
@@ -95,13 +96,14 @@ def build_economics() -> dict:
             "gj_per_mmbtu": eco.GJ_PER_MMBTU,
             "capex_usd": eco.CAPEX,
             "electric_chiller_cop": eco.ELECTRIC_CHILLER_COP,
+            "cooling_utilisation": {"default": eco.COOLING_UTILISATION_DEFAULT, "min": 0.0, "max": 1.0},
         },
         "cases": {},
     }
     vectors = [
-        {"gas_usd_per_mmbtu": 4.5, "diesel_usd_per_l": 1.0, "diesel_hours_percent": 0.0},
-        {"gas_usd_per_mmbtu": 6.0, "diesel_usd_per_l": 1.15, "diesel_hours_percent": 20.0},
-        {"gas_usd_per_mmbtu": 3.5, "diesel_usd_per_l": 0.9, "diesel_hours_percent": 5.0},
+        {"gas_usd_per_mmbtu": 4.5, "diesel_usd_per_l": 1.0, "diesel_hours_percent": 0.0, "cooling_utilisation": 0.7},
+        {"gas_usd_per_mmbtu": 6.0, "diesel_usd_per_l": 1.15, "diesel_hours_percent": 20.0, "cooling_utilisation": 1.0},
+        {"gas_usd_per_mmbtu": 3.5, "diesel_usd_per_l": 0.9, "diesel_hours_percent": 5.0, "cooling_utilisation": 0.25},
     ]
     result["test_vectors"] = vectors
     for ambient in REFERENCE_AMBIENTS:
@@ -121,7 +123,8 @@ def build_economics() -> dict:
                 base, plant_energy(plants[k]), inputs_default, lo, hi
             )
         for v in vectors:
-            e = eco.EconomicInputs(v["gas_usd_per_mmbtu"], v["diesel_usd_per_l"], v["diesel_hours_percent"])
+            e = eco.EconomicInputs(v["gas_usd_per_mmbtu"], v["diesel_usd_per_l"],
+                                   v["diesel_hours_percent"], cooling_utilisation=v["cooling_utilisation"])
             entry = {"inputs": v, "scenarios": {}, "retrofits": {}}
             for k, r in plants.items():
                 entry["scenarios"][k] = eco.evaluate(plant_energy(r), e)
@@ -132,6 +135,13 @@ def build_economics() -> dict:
                     "payback_years_base": rc["payback_years_base"],
                 }
             case["vectors"].append(entry)
+        case["crossover"] = {
+            k: eco.cooling_utilisation_crossover(
+                base, plant_energy(plants["CCGT"]), plant_energy(plants[k]), inputs_default,
+                (capex_ccgt["low"], capex_ccgt["high"]), capex[k],
+            )
+            for k in ("CCHP", "CCHP+IAC")
+        }
         result["cases"][f"{ambient:g}C"] = case
     return result
 
@@ -159,6 +169,9 @@ def run(out: Path, include_surrogate: bool = True) -> None:
         write_csv(out / f"{SWEEP_FILES[variable]}.csv", rows, ROW_COLUMNS)
 
     write_json(out / "verification.json", build_verification_report(sweeps))
+    data_dir = Path(__file__).parent / "data"
+    write_json(out / "errata.json", json.loads((data_dir / "errata.json").read_text(encoding="utf-8")))
+    write_json(out / "assumptions.json", json.loads((data_dir / "assumptions.json").read_text(encoding="utf-8")))
 
     economics = build_economics()
     write_json(out / "economics.json", economics)

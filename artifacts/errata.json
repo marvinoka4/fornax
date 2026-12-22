@@ -1,0 +1,72 @@
+{
+  "_note": "Thesis errata audit, 2017 thesis to 2026 revision. Every entry is author-supplied. Status values: author-supplied, engine-verified, deviates. Engine checks are filled from the calibration run.",
+  "entries": [
+    {
+      "corrected_exergy_efficiency_percent": 24.59,
+      "corrected_thermal_efficiency_percent": 25.68,
+      "engine_check": {
+        "agreement_band_percentage_points": 0.01,
+        "deviation_exergy_fuel_basis_percentage_points": 0.0969963120063,
+        "deviation_exergy_total_input_percentage_points": -0.0057620314121,
+        "deviation_thermal_percentage_points": -0.00609139076606,
+        "exergy_efficiency_fuel_basis_percent": 24.686996312,
+        "exergy_efficiency_total_input_percent": 24.5842379686,
+        "net_thermal_efficiency_percent": 25.6739086092
+      },
+      "finding": "The combustor balance omitted the chemical exergy of methane, which inflated the reported overall exergy efficiency to an impossible 94.11 %. The corrected values are 24.59 % exergy efficiency and 25.68 % thermal efficiency.",
+      "id": "E1",
+      "location": "2017 thesis, Table 6",
+      "reported_value_percent": 94.11,
+      "source": "author-supplied",
+      "status": "engine-verified",
+      "title": "Omitted chemical exergy of methane in the combustor balance"
+    },
+    {
+      "engine_check": {
+        "components_checked": 6,
+        "minimum_I_k_kW": 3.7663091325,
+        "statement": "Every Fornax irreversibility is non-negative for the calibration case."
+      },
+      "finding": "Negative irreversibilities were reported: -9,423,044 kJ/h on the turbine, -53,103 kJ/h on the mixer and -0.03 kJ/h on the gas compressor. These violate the Second Law (I_k >= 0).",
+      "id": "E2",
+      "location": "2017 thesis, Table 6",
+      "reported_values_kJ_per_h": {
+        "gas compressor": -0.03,
+        "mixer": -53103,
+        "turbine": -9423044
+      },
+      "source": "author-supplied",
+      "status": "author-supplied",
+      "title": "Negative irreversibilities"
+    },
+    {
+      "engine_check": null,
+      "finding": "The appendix contains cryogenic NGL and olefin fractionation streams (ethylene, ethane, C2+, C3+, C4+ at -196.9 C) and not Canaanland power plant streams.",
+      "id": "E3",
+      "location": "2017 thesis, Appendix, pages 33 to 45",
+      "source": "author-supplied",
+      "status": "author-supplied",
+      "title": "Mismatched appendix"
+    },
+    {
+      "engine_check": null,
+      "finding": "The thesis promised combined-cycle and optimisation scenarios but simulated only a single OCGT operating point.",
+      "id": "E4",
+      "location": "2017 thesis, objectives",
+      "source": "author-supplied",
+      "status": "author-supplied",
+      "title": "Unfulfilled objectives"
+    },
+    {
+      "engine_check": {
+        "statement": "CH4 + 2 O2 -> CO2 + 2 H2O is balanced element by element and by mass in the engine."
+      },
+      "finding": "The combustion equation was unbalanced (CH4 + O2 -> CO2 + H2O) and is corrected to CH4 + 2 O2 -> CO2 + 2 H2O. The rendered Chapter 3 equations were missing. Text artefacts: \"combustion camera\", \"bomb\", \"Bryton Cycle\".",
+      "id": "E5",
+      "location": "2017 thesis, Chapter 3 and text",
+      "source": "author-supplied",
+      "status": "author-supplied",
+      "title": "Editorial and stoichiometry fixes"
+    }
+  ]
+}

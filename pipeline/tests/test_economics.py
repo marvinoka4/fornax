@@ -11,8 +11,10 @@ from pipeline.economics import (
     GJ_PER_MMBTU,
     LABEL,
     OPERATING_HOURS,
+    COOLING_UTILISATION_DEFAULT,
     EconomicInputs,
     PlantEnergy,
+    cooling_utilisation_crossover,
     annual_savings_usd,
     blended_usd_per_gj,
     diesel_usd_per_gj,
@@ -107,13 +109,53 @@ def test_no_payback_when_retrofit_saves_nothing():
     assert r["payback_years_best"] is None and r["payback_years_worst"] is None
 
 
-def test_cooling_is_valued_as_displaced_electricity():
+def test_cooling_is_valued_as_displaced_electricity_scaled_by_utilisation():
     with_cooling = PlantEnergy(1000.0, 4000.0, Q_cool_useful_kW=3500.0)
-    # 3,500 kW cooling / COP 3.5 = 1,000 kW of displaced electricity.
-    assert evaluate(with_cooling)["displaced_electricity_kW"] == pytest.approx(1000.0)
-    assert annual_savings_usd(PLANT, with_cooling, EconomicInputs()) == pytest.approx(
+    full = EconomicInputs(cooling_utilisation=1.0)
+    # 3,500 kW cooling / COP 3.5 = 1,000 kW of displaced electricity at full utilisation.
+    assert evaluate(with_cooling, full)["displaced_electricity_kW"] == pytest.approx(1000.0)
+    assert annual_savings_usd(PLANT, with_cooling, full) == pytest.approx(
         1000.0 / 1000.0 * 7000.0 * evaluate(PLANT)["levelised_fuel_cost_usd_per_mwh"], rel=1e-12
     )
+    seventy = EconomicInputs()
+    assert COOLING_UTILISATION_DEFAULT == 0.7
+    assert evaluate(with_cooling, seventy)["displaced_electricity_kW"] == pytest.approx(700.0)
+    assert annual_savings_usd(PLANT, with_cooling, seventy) == pytest.approx(
+        0.7 * annual_savings_usd(PLANT, with_cooling, full), rel=1e-12
+    )
+    zero = EconomicInputs(cooling_utilisation=0.0)
+    assert annual_savings_usd(PLANT, with_cooling, zero) == pytest.approx(0.0, abs=1e-6)
+
+
+def test_crossover_hand_calculation():
+    """CCGT: 1,500 kW from the same fuel, savings 214,970 USD/yr, CAPEX 2.0M (midpoint).
+    CCHP: same electricity as baseline, 3,500 kW cooling, savings = u x 429,940 USD/yr
+    (1 MW of displaced electricity x 7,000 h x 61.42 USD/MWh), CAPEX 1.0M (midpoint).
+    Equal paybacks need S_cchp = 214,970 x 1.0 / 2.0 = 107,485, so u* = 107,485 / 429,940 = 0.25."""
+    ccgt = PlantEnergy(1500.0, 4000.0)
+    cchp = PlantEnergy(1000.0, 4000.0, Q_cool_useful_kW=3500.0)
+    r = cooling_utilisation_crossover(PLANT, ccgt, cchp, EconomicInputs(), (1.8e6, 2.2e6), (0.8e6, 1.2e6))
+    assert r["u_star"] == pytest.approx(0.25, abs=0.002)
+    assert r["status"] == "crossover within range"
+    # At the crossover the two base paybacks are equal.
+    e = EconomicInputs(cooling_utilisation=r["u_star"])
+    p_cchp = retrofit_case(PLANT, cchp, e, 0.8e6, 1.2e6)["payback_years_base"]
+    p_ccgt = retrofit_case(PLANT, ccgt, e, 1.8e6, 2.2e6)["payback_years_base"]
+    assert p_cchp == pytest.approx(p_ccgt, rel=1e-9)
+
+
+def test_crossover_outside_range_is_reported():
+    ccgt = PlantEnergy(1500.0, 4000.0)
+    weak = PlantEnergy(1000.0, 4000.0, Q_cool_useful_kW=100.0)
+    r = cooling_utilisation_crossover(PLANT, ccgt, weak, EconomicInputs(), (1.8e6, 2.2e6), (0.8e6, 1.2e6))
+    assert r["u_star"] is None and "CCGT" in r["status"]
+    strong = PlantEnergy(1000.0, 4000.0, Q_cool_useful_kW=30000.0)
+    r = cooling_utilisation_crossover(PLANT, ccgt, strong, EconomicInputs(), (1.8e6, 2.2e6), (0.8e6, 1.2e6))
+    assert 0.0 < r["u_star"] < 0.05
+    # An IAC-like plant that already out-saves the CCGT with no cooling credit.
+    gain = PlantEnergy(1700.0, 4000.0, Q_cool_useful_kW=1000.0)
+    r = cooling_utilisation_crossover(PLANT, ccgt, gain, EconomicInputs(), (1.8e6, 2.2e6), (0.8e6, 1.2e6))
+    assert r["u_star"] is None and "CCHP" in r["status"]
 
 
 def test_invalid_diesel_share_rejected():

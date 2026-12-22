@@ -1,10 +1,12 @@
 {
   "algorithm": "sha256",
   "files": {
+    "assumptions.json": "de14d47c6b6a135f694a193b0c612a8d1f1b3797eb40f4698dc0e9dc489f0c3a",
     "calibration.json": "6dfa98748978ecce9f764c104816e42e40593bc27832ad48d7258b523e9c5ef6",
-    "economics.json": "99fd098d2acda79931af903ac5f655f43b8c39b089fa28bf30f719fb25a064a3",
+    "economics.json": "7c5b62efcdd7c4155a69ade8f426a0736fa9ec3f4e2e3215d1e13e29b1e6e94c",
+    "errata.json": "fafe16f376e20c207b49a0d2e7808163d237b2b1678d16d551a95429a36f27ef",
     "figures/exergy_shares.png": "be1794f8b2790980183ab5fad8bc2afddc638587961ee16f4e6c4746fab6f2ca",
-    "figures/payback_bands.png": "7e6ce7c7b00cc15e727248e46d1afbd177adc1a0c8823fbb9d4e0bcb8441e69b",
+    "figures/payback_bands.png": "c9da73f57fc2eefdba222956fed6b32e25f97ce6b35fdb57579f23db6ec14f33",
     "figures/sweep_ambient.png": "15c66fca73fbaa1d3c8b36cfeb2109d8bf7f1cc377e4b5347fe9b08d5ffd8435",
     "figures/sweep_pressure_ratio.png": "7a517740cacbc161c2a1700fe0f9a2addc1c5bfc84592514c488aef5bb1167f7",
     "figures/sweep_tit.png": "08a8869ef8a090a278b2424844fe2efed9e58666c93012185ef95903d07e07b8",
