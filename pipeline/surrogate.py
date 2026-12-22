@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
+from pipeline.calibration import load_raw
 from pipeline.errors import InfeasibleCaseError
 from pipeline.export import fmt_float
 from pipeline.gasturbine import solve_at_load
@@ -168,6 +169,17 @@ def refine(target_percent: float = 0.4, max_nodes: int = 6000) -> dict[str, list
     return axes
 
 
+def base_point() -> dict[str, float]:
+    """Calibration operating point, used as the simulator's starting position."""
+    raw = load_raw()
+    return {
+        "ambient_C": raw["ambient"]["T0_C"]["value"],
+        "pressure_ratio": raw["gas_turbine"]["pressure_ratio"]["value"],
+        "tit_C": raw["gas_turbine"]["TIT_C"]["value"],
+        "load_factor": 1.0,
+    }
+
+
 def build_surrogate(axes: dict[str, list[float]] | None = None) -> dict:
     axes = axes or load_axes()
     values = build_grid(axes)
@@ -196,6 +208,7 @@ def build_surrogate(axes: dict[str, list[float]] | None = None) -> dict:
         "metrics": list(STORED_METRICS),
         "scenarios": values,
         "relative_humidity": 0.65,
+        "base_point": base_point(),
         "error": {
             "limit_percent": ERROR_LIMIT_PERCENT,
             "metrics_checked": list(ERROR_METRICS),

@@ -108,3 +108,12 @@ def test_reference_points_for_the_web_client(grid):
         for kind in SCENARIOS:
             approx = interpolate(grid["axes"], grid["scenarios"][kind]["W_net_kW"], tuple(r["point"]))
             assert approx == pytest.approx(r["interpolated"][kind]["W_net_kW"], rel=1e-9)
+
+
+def test_base_point_is_the_calibration_operating_point(grid):
+    assert grid["base_point"] == {
+        "ambient_C": 30.0,
+        "pressure_ratio": 10.2,
+        "tit_C": 1050.0,
+        "load_factor": 1.0,
+    }
