@@ -24,7 +24,7 @@ function Calibration({ cal }: { cal: CalibrationFile }) {
   const t = cal.targets_percent;
   const d = cal.deviations_percentage_points;
   return (
-    <Card title="Calibrated baseline: Canaanland 2.4 MW OCGT, Ota, Ogun State">
+    <Card title={`Calibrated baseline: Canaanland ${formatNumber(s.W_net_target_kW / 1000, 1)} MW OCGT, Ota, Ogun State`}>
       <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Stat label="Net output" value={formatKw(s.W_net_kW, 1)} note={`Target ${formatKw(s.W_net_target_kW, 1)}`} />
         <Stat label="Thermal efficiency (LHV)" value={formatPercent(e.net_thermal_LHV, 2)} note={`Thesis ${formatPercent(t.net_thermal, 2)}, difference ${formatNumber(d.net_thermal, 3)} points`} />

@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest"
+    "test": "vitest",
+    "check": "tsc --noEmit && vitest run && next build"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
