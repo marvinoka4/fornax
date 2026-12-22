@@ -1,0 +1,62 @@
+{
+  "_note": "Species data on a molar basis. Enthalpies in kJ/kmol, entropies in kJ/(kmol K), standard state 298.15 K and 1 bar (ideal gas). Atoms give the elemental formula used for stoichiometry and molar mass. H2O is the gas-phase value.",
+  "reference": {
+    "T_K": 298.15,
+    "P_Pa": 100000.0,
+    "source": "NIST Chemistry WebBook, SRD 69, gas-phase standard state at 1 bar"
+  },
+  "species": {
+    "N2": {
+      "coolprop": "Nitrogen",
+      "atoms": {"N": 2},
+      "h_f_kJ_per_kmol": 0.0,
+      "h_f_source": "element in its standard state",
+      "s0_kJ_per_kmol_K": 191.609,
+      "s0_source": "NIST Chemistry WebBook, SRD 69, S gas 1 bar"
+    },
+    "O2": {
+      "coolprop": "Oxygen",
+      "atoms": {"O": 2},
+      "h_f_kJ_per_kmol": 0.0,
+      "h_f_source": "element in its standard state",
+      "s0_kJ_per_kmol_K": 205.152,
+      "s0_source": "NIST Chemistry WebBook, SRD 69, S gas 1 bar"
+    },
+    "CO2": {
+      "coolprop": "CarbonDioxide",
+      "atoms": {"C": 1, "O": 2},
+      "h_f_kJ_per_kmol": -393520.0,
+      "h_f_source": "NIST Chemistry WebBook, SRD 69, Delta_f H gas, -393.52 kJ/mol",
+      "s0_kJ_per_kmol_K": 213.785,
+      "s0_source": "NIST Chemistry WebBook, SRD 69, S gas 1 bar"
+    },
+    "H2O": {
+      "coolprop": "Water",
+      "atoms": {"H": 2, "O": 1},
+      "h_f_kJ_per_kmol": -241826.0,
+      "h_f_source": "NIST Chemistry WebBook, SRD 69, Delta_f H gas, -241.826 kJ/mol",
+      "s0_kJ_per_kmol_K": 188.835,
+      "s0_source": "NIST Chemistry WebBook, SRD 69, S gas 1 bar"
+    },
+    "CH4": {
+      "coolprop": "Methane",
+      "atoms": {"C": 1, "H": 4},
+      "h_f_kJ_per_kmol": "derived_from_lhv",
+      "h_f_source": "Derived from the supplied LHV_CH4 and the CO2 and H2O formation enthalpies. NIST Chemistry WebBook lists -74.87 kJ/mol for comparison.",
+      "s0_kJ_per_kmol_K": 186.25,
+      "s0_source": "NIST Chemistry WebBook, SRD 69, S gas 1 bar"
+    }
+  },
+  "lhv_ch4_kJ_per_kg": {
+    "value": 50009.66,
+    "label": "owner-supplied (revised thesis)",
+    "source": "NIST standard formation enthalpies at 298.15 K"
+  },
+  "atomic_masses_kg_per_kmol": {
+    "C": 12.011,
+    "H": 1.008,
+    "N": 14.007,
+    "O": 15.999,
+    "source": "IUPAC conventional atomic weights, abridged to the precision shown"
+  }
+}
