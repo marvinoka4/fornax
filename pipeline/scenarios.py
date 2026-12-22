@@ -9,8 +9,16 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Iterable
 
+from dataclasses import replace
+
+from scipy.optimize import brentq
+
+from pipeline.absorption import absorption_chiller, entropic_mean_temperature
 from pipeline.components import ComponentResult, Stream, power_conversion_loss
+from pipeline.errors import InfeasibleCaseError
 from pipeline.gasturbine import GasTurbineInputs, GasTurbineResult, solve_gas_turbine
+from pipeline.humid import dew_point
+from pipeline.iac import inlet_air_cooler
 from pipeline.hrsg import HRSGParams, solve_hrsg
 from pipeline.rankine import condenser, pump, steam_turbine
 from pipeline.steam import WaterStream, saturation_pressure
@@ -119,13 +127,15 @@ def make_balance(
     W_net: float,
     cooling_exergy: float = 0.0,
     other_loss: float = 0.0,
+    air: Stream | None = None,
 ) -> ExergyBalance:
     env = core.env
     fuel = core.streams["fuel_in"]
+    air = air if air is not None else core.streams["air_in"]
     return ExergyBalance(
         fuel_physical=fuel.ex_ph(env),
         fuel_chemical=fuel.ex_ch(env),
-        air=core.streams["air_in"].ex(env),
+        air=air.ex(env),
         useful=W_net,
         destruction={c.name: c.irreversibility for c in components},
         exhaust_physical=stack.ex_ph(env),
@@ -228,6 +238,129 @@ def ccgt(inp: GasTurbineInputs, steam: SteamCycleParams = SteamCycleParams()) ->
             "hrsg_sections_kW": sol.sections_kW,
         },
     )
+
+
+# --- CCHP -----------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CCHPParams:
+    cop: float = 1.15  # supplied, double-effect LiBr-H2O
+    T_stack: float = 150.0 + 273.15  # K, supplied
+    cop_electric_reference: float = 3.5  # supplied
+    T_chilled_supply: float = 7.0 + 273.15  # K, assumption
+    T_chilled_return: float = 12.0 + 273.15  # K, assumption
+    T_iac_target: float = 15.0 + 273.15  # K, supplied
+    T_inlet_min: float = 5.0 + 273.15  # K, icing guard, assumption
+
+
+def _cchp_at_inlet(
+    inp: GasTurbineInputs, T_inlet: float | None, p: CCHPParams
+) -> tuple[PlantResult, float]:
+    """CCHP with the compressor inlet at T_inlet (None: no IAC). Returns the
+    result and the chiller capacity margin in kW (capacity minus coil duty)."""
+    env = inp.env
+    T_chw = entropic_mean_temperature(p.T_chilled_supply, p.T_chilled_return)
+    ambient_comp = inp.air
+    if T_inlet is None:
+        gt_inp = inp
+        n_gt = inp.n_air
+        coil = None
+        air_amb = Stream("ambient air", ambient_comp, n_gt, inp.T_amb, inp.P_amb)
+    else:
+        n_gt = inp.n_air * inp.T_amb / T_inlet  # constant inlet volume flow
+        coil = inlet_air_cooler("inlet air cooler", n_gt, ambient_comp, inp.T_amb, T_inlet,
+                                inp.P_amb, T_chw, env)
+        air_amb = coil.component.inlets[0]
+        gt_inp = replace(inp, n_air=n_gt, air=coil.air_out.comp, T_inlet=T_inlet)
+    core = solve_gas_turbine(gt_inp)
+    ch = absorption_chiller("absorption chiller", core.streams["exhaust"], p.T_stack, p.cop,
+                            T_chw, env)
+    comps = core.components + ((coil.component,) if coil else ()) + (ch.component,)
+    q_coil = coil.heat_removed if coil else 0.0
+    q_ext = ch.cooling_duty - q_coil
+    e_per_kw = env.T0 / T_chw - 1.0
+    cooling_exergy = q_ext * e_per_kw
+    cond = coil.condensate if coil else None
+    cond_ex = cond.ex(env) if cond else 0.0
+    stack = ch.stack
+    W_net = core.W_net
+
+    boundary_in = air_amb.H + core.streams["fuel_in"].H + max(q_ext, 0.0)
+    boundary_out = stack.H + (cond.H if cond else 0.0) + W_net + _sum_heat_loss(comps)
+    mass_res = (
+        air_amb.m_dot + core.streams["fuel_in"].m_dot - stack.m_dot - (cond.m_dot if cond else 0.0)
+    )
+    plant = PlantResult(
+        kind="CCHP+IAC" if coil else "CCHP",
+        core=core,
+        components=comps,
+        W_net=W_net,
+        Q_cool_useful=q_ext,
+        fuel_lhv_power=core.fuel_lhv_power,
+        balance=make_balance(core, comps, stack, W_net, cooling_exergy, cond_ex, air_amb),
+        closure=closure_report(comps),
+        mass_residual=mass_res,
+        energy_residual=boundary_in - boundary_out,
+        loss_label="stack loss",
+        flags=core.flags,
+        extras={
+            "T_exhaust_C": core.streams["exhaust"].T - 273.15,
+            "stack_T_C": stack.T - 273.15,
+            "driving_heat_kW": ch.driving_heat,
+            "cooling_total_kW": ch.cooling_duty,
+            "cooling_iac_kW": q_coil,
+            "cooling_useful_kW": q_ext,
+            "heating_useful_kW": 0.0,
+            "Q_heat_useful": 0.0,
+            "electric_equivalent_of_cooling_kW": q_ext / p.cop_electric_reference,
+            "heat_rejected_kW": ch.heat_rejected,
+            "inlet_T_C": (T_inlet if T_inlet is not None else inp.T_amb) - 273.15,
+            "gas_turbine_air_flow_kg_s": core.streams["air_in"].m_dot,
+            "condensate_kg_s": cond.m_dot if cond else 0.0,
+            "iac_latent_kW": coil.latent_kW if coil else 0.0,
+            "iac_sensible_kW": coil.sensible_kW if coil else 0.0,
+            "dew_point_C": dew_point(inp.T_amb, inp.P_amb, _rel_humidity(inp)) - 273.15,
+            "W_gas_turbine_net_kW": core.W_net,
+        },
+    )
+    return plant, q_ext
+
+
+def _rel_humidity(inp: GasTurbineInputs) -> float:
+    from pipeline.steam import saturation_pressure
+
+    return inp.air.get("H2O") * inp.P_amb / saturation_pressure(inp.T_amb)
+
+
+def cchp(
+    inp: GasTurbineInputs, iac: bool = True, params: CCHPParams = CCHPParams()
+) -> PlantResult:
+    """Scenario 3: CCHP, exhaust-fired absorption chiller, optional IAC.
+
+    inp.n_air is the air flow the machine takes at the ambient temperature
+    without IAC. With IAC the compressor takes the same volume flow at the
+    colder inlet, so the molar flow rises in proportion to T_amb / T_inlet.
+    If the chiller cannot supply the coil at the target, the inlet temperature
+    is raised until coil duty equals chiller capacity.
+    """
+    if not iac or inp.T_amb <= params.T_iac_target + 1e-9:
+        res, _ = _cchp_at_inlet(inp, None, params)
+        if iac:
+            res = replace(res, flags=res.flags + ("ambient at or below the IAC target; IAC inactive",))
+        return res
+    if params.T_iac_target < params.T_inlet_min:
+        raise InfeasibleCaseError("IAC target is below the icing limit")
+    res, margin = _cchp_at_inlet(inp, params.T_iac_target, params)
+    if margin >= 0.0:
+        return res
+    f = lambda T: _cchp_at_inlet(inp, T, params)[1]
+    lo, hi = params.T_iac_target, inp.T_amb - 1e-6
+    if f(hi) < 0.0:
+        raise InfeasibleCaseError("chiller cannot supply any inlet cooling")
+    T_in = brentq(f, lo, hi, xtol=1e-9, rtol=1e-14, maxiter=200)
+    res, _ = _cchp_at_inlet(inp, T_in, params)
+    return replace(res, flags=res.flags + ("IAC limited by chiller capacity; inlet above target",))
 
 
 # --- tables -----------------------------------------------------------------
