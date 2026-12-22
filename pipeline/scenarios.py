@@ -1,14 +1,19 @@
 """Plant scenarios built on the shared gas-turbine core.
 
 Scenario 1, OCGT: the core with its exhaust released to the atmosphere.
+Scenario 2, CCGT: the core, a single-pressure HRSG and a steam Rankine cycle.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Iterable
 
-from pipeline.constants import ENERGY_TOL_KW
+from pipeline.components import ComponentResult, Stream, power_conversion_loss
 from pipeline.gasturbine import GasTurbineInputs, GasTurbineResult, solve_gas_turbine
+from pipeline.hrsg import HRSGParams, solve_hrsg
+from pipeline.rankine import condenser, pump, steam_turbine
+from pipeline.steam import WaterStream, saturation_pressure
 from pipeline.verification import ClosureReport, closure_report
 
 
@@ -16,17 +21,19 @@ from pipeline.verification import ClosureReport, closure_report
 class ExergyBalance:
     """Plant exergy balance, kW.
 
-    exergy_in = useful + destruction + loss, with the loss being the exhaust.
+    exergy_in = useful work + useful cooling + destruction + loss.
     """
 
     fuel_physical: float
     fuel_chemical: float
     air: float
-    useful: float
+    useful: float  # net electrical work
     destruction: dict[str, float]
-    exhaust_physical: float
-    exhaust_chemical: float
+    exhaust_physical: float  # stack gas, physical
+    exhaust_chemical: float  # stack gas, chemical
     destruction_entropy_route: dict[str, float]
+    useful_cooling: float = 0.0  # exergy of cooling delivered to the external load
+    other_loss: float = 0.0  # e.g. condensate leaving the plant
 
     @property
     def exergy_in(self) -> float:
@@ -38,12 +45,18 @@ class ExergyBalance:
 
     @property
     def loss(self) -> float:
-        return self.exhaust_physical + self.exhaust_chemical
+        return self.exhaust_physical + self.exhaust_chemical + self.other_loss
 
     @property
     def residual(self) -> float:
         """kW: exergy in minus useful, destruction and loss (balance route)."""
-        return self.exergy_in - self.useful - self.total_destruction - self.loss
+        return (
+            self.exergy_in
+            - self.useful
+            - self.useful_cooling
+            - self.total_destruction
+            - self.loss
+        )
 
     @property
     def residual_entropy_route(self) -> float:
@@ -51,58 +64,181 @@ class ExergyBalance:
         return (
             self.exergy_in
             - self.useful
+            - self.useful_cooling
             - sum(self.destruction_entropy_route.values())
             - self.loss
         )
 
 
 @dataclass(frozen=True)
-class OCGTResult:
+class PlantResult:
+    """Result of any scenario with plant-level bookkeeping."""
+
+    kind: str
     core: GasTurbineResult
+    components: tuple[ComponentResult, ...]
+    W_net: float  # kW, net electrical output of the whole plant
+    Q_cool_useful: float  # kW of cooling delivered to the external load
+    fuel_lhv_power: float  # kW
     balance: ExergyBalance
     closure: ClosureReport
-
-    @property
-    def W_net(self) -> float:
-        return self.core.W_net
+    mass_residual: float  # kg/s, plant boundary
+    energy_residual: float  # kW, plant boundary
+    loss_label: str = "exhaust loss"
+    flags: tuple[str, ...] = ()
+    extras: dict = field(default_factory=dict)
 
     @property
     def eta_thermal(self) -> float:
-        return self.core.eta_thermal
+        return self.W_net / self.fuel_lhv_power
+
+    @property
+    def energy_utilisation_factor(self) -> float:
+        """(electricity + useful cooling + useful heat) over fuel LHV power."""
+        return (self.W_net + self.Q_cool_useful + self.extras.get("Q_heat_useful", 0.0)) / self.fuel_lhv_power
 
     @property
     def eta_exergy(self) -> float:
-        return self.core.eta_exergy
+        """Headline: (net work + useful cooling exergy) over total exergy input."""
+        return (self.balance.useful + self.balance.useful_cooling) / self.balance.exergy_in
 
     @property
     def eta_exergy_fuel_basis(self) -> float:
-        return self.core.eta_exergy_fuel_basis
+        b = self.balance
+        return (b.useful + b.useful_cooling) / (b.fuel_physical + b.fuel_chemical)
 
 
-def ocgt(inp: GasTurbineInputs) -> OCGTResult:
-    """Scenario 1: open-cycle gas turbine with a physical and chemical exergy balance."""
-    core = solve_gas_turbine(inp)
+def _sum_heat_loss(components: Iterable[ComponentResult]) -> float:
+    return sum(c.heat_loss for c in components)
+
+
+def make_balance(
+    core: GasTurbineResult,
+    components: tuple[ComponentResult, ...],
+    stack: Stream,
+    W_net: float,
+    cooling_exergy: float = 0.0,
+    other_loss: float = 0.0,
+) -> ExergyBalance:
     env = core.env
     fuel = core.streams["fuel_in"]
-    exhaust = core.streams["exhaust"]
-    balance = ExergyBalance(
+    return ExergyBalance(
         fuel_physical=fuel.ex_ph(env),
         fuel_chemical=fuel.ex_ch(env),
-        air=core.exergy_air,
-        useful=core.W_net,
-        destruction={c.name: c.irreversibility for c in core.components},
-        exhaust_physical=exhaust.ex_ph(env),
-        exhaust_chemical=exhaust.ex_ch(env),
-        destruction_entropy_route={c.name: c.irreversibility_entropy for c in core.components},
+        air=core.streams["air_in"].ex(env),
+        useful=W_net,
+        destruction={c.name: c.irreversibility for c in components},
+        exhaust_physical=stack.ex_ph(env),
+        exhaust_chemical=stack.ex_ch(env),
+        destruction_entropy_route={c.name: c.irreversibility_entropy for c in components},
+        useful_cooling=cooling_exergy,
+        other_loss=other_loss,
     )
-    return OCGTResult(core=core, balance=balance, closure=closure_report(core.components))
 
 
-def component_table(result: OCGTResult) -> list[dict]:
-    """One row per component, plus the exhaust loss."""
-    fuel_ex = result.balance.fuel_physical + result.balance.fuel_chemical
+def ocgt(inp: GasTurbineInputs) -> PlantResult:
+    """Scenario 1: open-cycle gas turbine with a physical and chemical exergy balance."""
+    core = solve_gas_turbine(inp)
+    comps = core.components
+    balance = make_balance(core, comps, core.streams["exhaust"], core.W_net)
+    return PlantResult(
+        kind="OCGT",
+        core=core,
+        components=comps,
+        W_net=core.W_net,
+        Q_cool_useful=0.0,
+        fuel_lhv_power=core.fuel_lhv_power,
+        balance=balance,
+        closure=closure_report(comps),
+        mass_residual=core.mass_residual,
+        energy_residual=core.energy_residual,
+        loss_label="exhaust loss",
+        flags=core.flags,
+        extras={"T_exhaust_C": core.streams["exhaust"].T - 273.15},
+    )
+
+
+# --- CCGT -----------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class SteamCycleParams:
+    hrsg: HRSGParams = HRSGParams()
+    T_condenser: float = 45.0 + 273.15  # K (supplied)
+    eta_steam_turbine: float = 0.80  # supplied
+    eta_pump: float = 0.75  # supplied
+    eta_mech_gen_steam: float = 0.96  # assumption: same as the gas-turbine value
+    eta_pump_motor: float = 0.95  # assumption: same as the fuel-compressor motor
+
+
+def ccgt(inp: GasTurbineInputs, steam: SteamCycleParams = SteamCycleParams()) -> PlantResult:
+    """Scenario 2: CCGT with a single-pressure HRSG and a steam Rankine cycle."""
+    core = solve_gas_turbine(inp)
+    env = core.env
+    exhaust = core.streams["exhaust"]
+    p_cond = saturation_pressure(steam.T_condenser)
+
+    unit = WaterStream.from_px("condensate", 1.0, p_cond, 0.0)
+    feed_state = pump("probe", unit, steam.hrsg.p_steam, steam.eta_pump, env).outlets[0]
+    sol = solve_hrsg(exhaust, feed_state, steam.hrsg, env)
+    n_s = sol.steam.n_dot
+
+    condensate = unit.with_flow("condensate", n_s)
+    pmp = pump("feed pump", condensate, steam.hrsg.p_steam, steam.eta_pump, env,
+               outlet_name="feedwater")
+    st = steam_turbine("steam turbine", sol.steam, p_cond, steam.eta_steam_turbine, env,
+                       outlet_name="turbine exhaust steam")
+    cnd = condenser("condenser", st.outlets[0], env, outlet_name="condensate")
+    st_gen = power_conversion_loss("steam turbine generator", st.work_out,
+                                   steam.eta_mech_gen_steam, env)
+    pump_motor = power_conversion_loss("feed pump motor", pmp.work_in / steam.eta_pump_motor,
+                                       steam.eta_pump_motor, env)
+
+    comps = core.components + (sol.component, st, cnd, pmp, st_gen, pump_motor)
+    stack = sol.component.outlets[0]
+    W_net = core.W_net + st_gen.work_out - pump_motor.work_in
+
+    boundary_in = core.streams["air_in"].H + core.streams["fuel_in"].H
+    energy_res = boundary_in - stack.H - W_net - _sum_heat_loss(comps)
+    mass_res = core.streams["air_in"].m_dot + core.streams["fuel_in"].m_dot - stack.m_dot
+    flags = core.flags + sol.flags
+    return PlantResult(
+        kind="CCGT",
+        core=core,
+        components=comps,
+        W_net=W_net,
+        Q_cool_useful=0.0,
+        fuel_lhv_power=core.fuel_lhv_power,
+        balance=make_balance(core, comps, stack, W_net),
+        closure=closure_report(comps),
+        mass_residual=mass_res,
+        energy_residual=energy_res,
+        loss_label="stack loss",
+        flags=flags,
+        extras={
+            "W_gas_turbine_net_kW": core.W_net,
+            "W_steam_turbine_net_kW": st_gen.work_out - pump_motor.work_in,
+            "steam_flow_kg_s": sol.steam.m_dot,
+            "steam_T_C": sol.steam.T - 273.15,
+            "stack_T_C": stack.T - 273.15,
+            "T_exhaust_C": exhaust.T - 273.15,
+            "pinch_actual_K": sol.pinch_actual,
+            "stack_clamped": sol.stack_clamped,
+            "steam_turbine_exit_quality": st.outlets[0].quality,
+            "hrsg_sections_kW": sol.sections_kW,
+        },
+    )
+
+
+# --- tables -----------------------------------------------------------------
+
+
+def component_table(result: PlantResult) -> list[dict]:
+    """One row per component, plus the stack or exhaust loss."""
+    b = result.balance
+    fuel_ex = b.fuel_physical + b.fuel_chemical
     rows = []
-    for c in result.core.components:
+    for c in result.components:
         rows.append(
             {
                 "component": c.name,
@@ -115,11 +251,11 @@ def component_table(result: OCGTResult) -> list[dict]:
         )
     rows.append(
         {
-            "component": "exhaust loss",
-            "exergy_in_kW": result.balance.loss,
+            "component": result.loss_label,
+            "exergy_in_kW": b.loss,
             "exergy_out_kW": 0.0,
             "irreversibility_kW": 0.0,
-            "share_of_fuel_exergy_percent": 100.0 * result.balance.loss / fuel_ex,
+            "share_of_fuel_exergy_percent": 100.0 * b.loss / fuel_ex,
             "exergetic_efficiency_percent": None,
         }
     )
