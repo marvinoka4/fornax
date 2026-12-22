@@ -13,8 +13,8 @@
     },
     "fuel_species_v1": {
       "label": "owner decision",
-      "rationale": "No formation enthalpy, entropy or Szargut data supplied for heavier hydrocarbons.",
-      "statement": "v1 supports CH4, N2, O2, CO2 and H2O. C2H6 and C3H8 are deferred."
+      "rationale": "C2H6 and C3H8 data were supplied by the owner (decision D3 of the Pro project). The Szargut reference-environment defect of each fuel species is reported by exergy.species_reference_defect.",
+      "statement": "Fuel species are CH4, C2H6, C3H8, CO2 and N2 (with O2 and H2O on the oxidant and product side). The species table is data-driven (data/species.json)."
     },
     "headline_exergy_efficiency_basis": {
       "label": "owner decision",

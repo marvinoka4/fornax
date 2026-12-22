@@ -20,7 +20,12 @@ from dataclasses import dataclass, field, replace
 
 from scipy.optimize import brentq
 
-from pipeline.combustion import complete_combustion, lhv_molar
+from pipeline.combustion import (
+    COMBUSTIBLE,
+    complete_combustion,
+    mixture_lhv_molar,
+    mixture_oxygen_required,
+)
 from pipeline.components import (
     ComponentResult,
     Stream,
@@ -30,7 +35,7 @@ from pipeline.components import (
 )
 from pipeline.errors import ConvergenceError, InfeasibleCaseError
 from pipeline.exergy import Environment
-from pipeline.fluids import DRY_AIR, PURE_CH4, SPECIES, Composition
+from pipeline.fluids import ATOMS, DRY_AIR, PURE_CH4, SPECIES, Composition
 
 T_C_TO_K = 273.15
 
@@ -142,7 +147,7 @@ def _combustor(
     """Solve the fuel flow that gives TIT, return the combustor and fuel stream."""
     env = inp.env
     p3 = air.p * (1.0 - inp.dp_comb_fraction)
-    lhv = lhv_molar("CH4")
+    lhv_mix = mixture_lhv_molar(fuel_comp)
     o2_air = air.n_dot * air.comp.get("O2")
 
     def build(n_f: float):
@@ -150,18 +155,27 @@ def _combustor(
         moles = {sp: air.n_dot * x for sp, x in zip(SPECIES, air.comp.x) if x > 0.0}
         fuel_moles = {sp: n_f * x for sp, x in zip(SPECIES, fuel_comp.x) if x > 0.0}
         products_moles = complete_combustion(fuel_moles, moles)
+        # Moles are not conserved for heavier hydrocarbons (C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O),
+        # so the product flow is the sum of the product moles.
+        dn = n_f * sum(
+            x * (ATOMS[sp].get("H", 0) / 4.0 - 1.0)
+            for sp, x in zip(SPECIES, fuel_comp.x)
+            if x > 0.0 and sp in COMBUSTIBLE
+        )  # exactly zero for pure CH4
         out = Stream("combustion products", Composition.from_moles(products_moles),
-                     air.n_dot + n_f, inp.TIT, p3)
-        # Fuel stream is pure CH4 here; the heat loss is a fraction of its LHV.
-        q_loss = (1.0 - inp.eta_comb) * n_f * fuel_comp.get("CH4") * lhv
+                     air.n_dot + n_f + dn, inp.TIT, p3)
+        # The heat loss is a fraction of the fuel LHV (mixture basis).
+        q_loss = (1.0 - inp.eta_comb) * n_f * lhv_mix
         return fuel, out, q_loss
 
     def residual(n_f: float) -> float:
         fuel, out, q = build(n_f)
         return air.H + fuel.H - out.H - q
 
-    ch4_fraction = fuel_comp.get("CH4")
-    n_f_max = o2_air / 2.0 / ch4_fraction  # stoichiometric limit
+    o2_per_kmol_fuel = mixture_oxygen_required(fuel_comp)
+    if not o2_per_kmol_fuel > 0.0:
+        raise InfeasibleCaseError("fuel has no combustible species")
+    n_f_max = o2_air / o2_per_kmol_fuel  # stoichiometric limit
     lo, hi = 1e-12 * n_f_max, n_f_max * (1.0 - 1e-9)
     if residual(lo) * residual(hi) > 0.0:
         raise InfeasibleCaseError(
@@ -202,7 +216,7 @@ def solve_gas_turbine(inp: GasTurbineInputs) -> GasTurbineResult:
     gen = power_conversion_loss("mechanical and generator", w_t - w_ac, inp.eta_mech_gen, env)
     motor = power_conversion_loss("fuel compressor motor", w_fc / inp.eta_motor, inp.eta_motor, env)
     w_net = gen.work_out - motor.work_in
-    lhv_power = n_f * inp.fuel.get("CH4") * lhv_molar("CH4")
+    lhv_power = n_f * mixture_lhv_molar(inp.fuel)
 
     # Use the combustor's own fuel stream (same state) and the compressed stream
     # from the fuel compressor interchangeably; they share T, p and flow.

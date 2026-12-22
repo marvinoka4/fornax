@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
-    "assumptions.json": "de14d47c6b6a135f694a193b0c612a8d1f1b3797eb40f4698dc0e9dc489f0c3a",
+    "assumptions.json": "61b61fe64eadcd616f7ea4853c1438a8757d457031c9a01ab9c5bc0f36753bb6",
     "calibration.json": "6dfa98748978ecce9f764c104816e42e40593bc27832ad48d7258b523e9c5ef6",
     "economics.json": "7c5b62efcdd7c4155a69ade8f426a0736fa9ec3f4e2e3215d1e13e29b1e6e94c",
     "errata.json": "fafe16f376e20c207b49a0d2e7808163d237b2b1678d16d551a95429a36f27ef",

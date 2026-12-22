@@ -106,3 +106,31 @@ def reference_consistency_defect(env: Environment = DEFAULT_ENV) -> float:
         - 2.0 * EX_CH_STANDARD["H2O"]
     )
     return -delta_g - szargut_side
+
+
+def species_reference_defect(species: str, env: Environment = DEFAULT_ENV) -> float:
+    """Reference-environment defect per kmol of a combustible species, kJ/kmol.
+
+    Generalises reference_consistency_defect to any C_x H_y species. For
+    C_x H_y + (x + y/4) O2 -> x CO2 + (y/2) H2O it returns (-delta_G) minus the
+    Szargut side. Species without carbon and hydrogen return 0.
+    """
+    from pipeline.fluids import ATOMS
+
+    atoms = ATOMS[species]
+    if "C" not in atoms or "H" not in atoms:
+        return 0.0
+    c, h = atoms["C"], atoms["H"]
+    o2 = c + h / 4.0
+
+    def g(sp: str) -> float:
+        return _gibbs(sp, env.T0, env.P0)
+
+    delta_g = c * g("CO2") + (h / 2.0) * g("H2O") - g(species) - o2 * g("O2")
+    szargut_side = (
+        EX_CH_STANDARD[species]
+        + o2 * EX_CH_STANDARD["O2"]
+        - c * EX_CH_STANDARD["CO2"]
+        - (h / 2.0) * EX_CH_STANDARD["H2O"]
+    )
+    return -delta_g - szargut_side

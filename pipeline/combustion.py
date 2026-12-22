@@ -95,3 +95,16 @@ def lhv_molar(species: str) -> float:
 def lhv_mass(species: str) -> float:
     """Lower heating value, kJ/kg."""
     return lhv_molar(species) / MOLAR_MASS[species]
+
+
+def mixture_lhv_molar(comp) -> float:
+    """Lower heating value of a fuel mixture, kJ per kmol of mixture.
+
+    comp is a Composition. Non-combustible species (N2, CO2, ...) contribute zero.
+    """
+    return sum(x * lhv_molar(sp) for sp, x in zip(SPECIES, comp.x) if x > 0.0)
+
+
+def mixture_oxygen_required(comp) -> float:
+    """kmol O2 per kmol of fuel mixture for complete combustion."""
+    return oxygen_required(comp.as_dict())
