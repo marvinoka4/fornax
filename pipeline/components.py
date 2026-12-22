@@ -93,6 +93,10 @@ class ComponentResult:
     work_in: float = 0.0  # kW
     work_out: float = 0.0  # kW
     heat_loss: float = 0.0  # kW to the environment at T0
+    heat_in: float = 0.0  # kW absorbed from a reservoir at heat_in_T (e.g. chilled water)
+    heat_in_T: float | None = None  # K
+    heat_out: float = 0.0  # kW delivered to a reservoir at heat_out_T
+    heat_out_T: float | None = None  # K
     env: Environment = DEFAULT_ENV
     reacting: bool = False  # True when species change (combustion)
     notes: dict = field(default_factory=dict)
@@ -109,19 +113,45 @@ class ComponentResult:
         return (
             sum(s.H for s in self.inlets)
             + self.work_in
+            + self.heat_in
             - sum(s.H for s in self.outlets)
             - self.work_out
             - self.heat_loss
+            - self.heat_out
         )
 
     # --- exergy ----------------------------------------------------------
     @property
+    def heat_in_exergy(self) -> float:
+        """Exergy carried by heat absorbed from the reservoir, kW (negative below T0)."""
+        if self.heat_in == 0.0:
+            return 0.0
+        return self.heat_in * (1.0 - self.env.T0 / self.heat_in_T)
+
+    @property
+    def heat_out_exergy(self) -> float:
+        """Exergy carried by heat delivered to the reservoir, kW (negative below T0)."""
+        if self.heat_out == 0.0:
+            return 0.0
+        return self.heat_out * (1.0 - self.env.T0 / self.heat_out_T)
+
+    @property
     def exergy_in(self) -> float:
-        return sum(s.ex(self.env) for s in self.inlets) + self.work_in
+        return (
+            sum(s.ex(self.env) for s in self.inlets)
+            + self.work_in
+            + max(self.heat_in_exergy, 0.0)
+            + max(-self.heat_out_exergy, 0.0)
+        )
 
     @property
     def exergy_out(self) -> float:
-        return sum(s.ex(self.env) for s in self.outlets) + self.work_out
+        return (
+            sum(s.ex(self.env) for s in self.outlets)
+            + self.work_out
+            + max(self.heat_out_exergy, 0.0)
+            + max(-self.heat_in_exergy, 0.0)
+        )
 
     @property
     def irreversibility(self) -> float:
@@ -135,6 +165,8 @@ class ComponentResult:
             sum(s.S for s in self.outlets)
             - sum(s.S for s in self.inlets)
             + self.heat_loss / self.env.T0
+            + (self.heat_out / self.heat_out_T if self.heat_out else 0.0)
+            - (self.heat_in / self.heat_in_T if self.heat_in else 0.0)
         )
 
     @property
