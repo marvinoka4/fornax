@@ -4,21 +4,24 @@ Per kmol of a gas mixture with mole fractions x_i at (T, p), relative to a
 dead state (T0, P0):
 
     ex_ph = (h - h0) - T0 (s - s0)           h0, s0 at (T0, P0), same composition
-    ex_ch = sum_i x_i ex_ch,i + R T0 sum_i x_i ln x_i
+    ex_ch = sum_i x_i ex_ch,i + sum_i x_i [g_i(T0, x_i P0) - g_i(T0, P0)]
 
-ex_ch,i are the Szargut (1988) standard chemical exergies from
-data/szargut_1988.json, used as supplied. The logarithmic term is the exergy
-of mixing for an ideal mixture.
+with g = h - T0 s. ex_ch,i are the Szargut (1988) standard chemical exergies
+from data/szargut_1988.json, used as supplied. The second sum is the exergy
+of mixing, evaluated with the same property model as every other quantity.
+For an ideal mixture it equals R T0 sum_i x_i ln x_i. Using the model value
+keeps stream exergy exactly consistent with enthalpy and entropy, so that the
+exergy-balance and entropy-generation routes agree for any component without
+chemical reaction.
 """
 
 from __future__ import annotations
 
 import json
-import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from pipeline.constants import P0_DEFAULT_PA, R_KJ_PER_KMOL_K, T0_DEFAULT_K
+from pipeline.constants import P0_DEFAULT_PA, T0_DEFAULT_K
 from pipeline.fluids import (
     SPECIES,
     Composition,
@@ -47,10 +50,17 @@ class Environment:
 DEFAULT_ENV = Environment()
 
 
+def _gibbs(species: str, T: float, p: float) -> float:
+    return species_h(species, T, p) - T * species_s(species, T, p)
+
+
 def chemical_exergy(comp: Composition, env: Environment = DEFAULT_ENV) -> float:
     """Chemical exergy, kJ/kmol of mixture."""
     standard = sum(x * EX_CH_STANDARD[s] for s, x in zip(SPECIES, comp.x))
-    mixing = R_KJ_PER_KMOL_K * env.T0 * sum(x * math.log(x) for x in comp.x if x > 0.0)
+    mixing = 0.0
+    for s, x in zip(SPECIES, comp.x):
+        if x > 0.0:
+            mixing += x * (_gibbs(s, env.T0, x * env.P0) - _gibbs(s, env.T0, env.P0))
     return standard + mixing
 
 
@@ -86,7 +96,7 @@ def reference_consistency_defect(env: Environment = DEFAULT_ENV) -> float:
     and the Szargut model atmosphere, not to the dead state used here.
     """
     def g(sp: str) -> float:
-        return species_h(sp, env.T0, env.P0) - env.T0 * species_s(sp, env.T0, env.P0)
+        return _gibbs(sp, env.T0, env.P0)
 
     delta_g = g("CO2") + 2.0 * g("H2O") - g("CH4") - 2.0 * g("O2")
     szargut_side = (
