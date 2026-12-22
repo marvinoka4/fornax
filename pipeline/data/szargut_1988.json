@@ -1,0 +1,11 @@
+{
+  "_note": "Standard molar chemical exergies, kJ/kmol. Values supplied by the project owner from Szargut et al. (1988). Reference environment of the source: 298.15 K, 101.325 kPa, Szargut model atmosphere.",
+  "citation": "Szargut, J., Morris, D.R., Steward, F.R. (1988). Exergy Analysis of Thermal, Chemical, and Metallurgical Processes. Hemisphere Publishing, New York.",
+  "values_kJ_per_kmol": {
+    "CH4": {"value": 831650.0, "source": "Szargut et al. (1988)"},
+    "CO2": {"value": 19870.0, "source": "Szargut et al. (1988)"},
+    "H2O": {"value": 9500.0, "source": "Szargut et al. (1988), H2O(g)"},
+    "O2": {"value": 3970.0, "source": "Szargut et al. (1988)"},
+    "N2": {"value": 720.0, "source": "Szargut et al. (1988)"}
+  }
+}
