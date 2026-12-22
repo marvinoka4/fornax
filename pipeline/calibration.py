@@ -65,8 +65,8 @@ def run_calibration() -> dict:
     core, bal = res.core, res.balance
 
     thermal = 100.0 * res.eta_thermal
-    ex_fuel = 100.0 * res.eta_exergy
-    ex_total = 100.0 * res.eta_exergy_total_input
+    ex_fuel = 100.0 * res.eta_exergy_fuel_basis
+    ex_total = 100.0 * res.eta_exergy
     tgt_th = raw["targets"]["net_thermal_efficiency_percent"]["value"]
     tgt_ex = raw["targets"]["overall_exergy_efficiency_percent"]["value"]
     p2_engine_kpa = core.streams["air_compressed"].p / 1000.0
@@ -116,8 +116,8 @@ def run_calibration() -> dict:
         },
         "efficiencies_percent": {
             "net_thermal_LHV": thermal,
-            "exergy_fuel_basis": ex_fuel,
             "exergy_total_input_basis": ex_total,
+            "exergy_fuel_basis": ex_fuel,
         },
         "targets_percent": {
             "net_thermal": tgt_th,
@@ -186,12 +186,12 @@ def render_markdown(cal: dict) -> str:
         "| Quantity | Engine | Target | Deviation (percentage points) |",
         "|---|---|---|---|",
         f"| Net thermal efficiency (LHV) | {e['net_thermal_LHV']:.3f} % | {t['net_thermal']:.2f} % | {d['net_thermal']:+.3f} |",
-        f"| Exergy efficiency, total exergy input basis | {e['exergy_total_input_basis']:.3f} % | {t['overall_exergy']:.2f} % | {d['exergy_total_input_basis']:+.3f} |",
+        f"| Exergy efficiency, headline (total exergy input basis) | {e['exergy_total_input_basis']:.3f} % | {t['overall_exergy']:.2f} % | {d['exergy_total_input_basis']:+.3f} |",
         f"| Exergy efficiency, fuel stream basis | {e['exergy_fuel_basis']:.3f} % | {t['overall_exergy']:.2f} % | {d['exergy_fuel_basis']:+.3f} |",
         "",
-        f"Agreement band: {cal['agreement_band_percentage_points']} percentage points. Targets engine-verified on the thermal and total-input exergy bases: {'yes' if cal['targets_engine_verified'] else 'no'}.",
+        f"Agreement band: {cal['agreement_band_percentage_points']} percentage points. Targets engine-verified on the thermal and headline (total-input) exergy bases: {'yes' if cal['targets_engine_verified'] else 'no'}.",
         "",
-        "The total-input basis divides net work by the exergy of fuel plus air (air carries a small chemical exergy). The fuel-stream basis divides by the fuel exergy alone. The thesis definition is not stated in the supplied inputs, so both are shown.",
+        "The headline exergy efficiency divides net work by the total exergy input, fuel plus air (air carries a small chemical exergy), so the balance shares sum to 100 %. The fuel-stream basis divides by the fuel exergy alone and is reported alongside.",
         "",
         "## Exergy balance (kW)",
         "",

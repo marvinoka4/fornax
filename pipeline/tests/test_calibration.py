@@ -41,8 +41,9 @@ def test_thermal_efficiency_against_target():
 
 def test_exergy_efficiency_against_target():
     dev = CAL["deviations_percentage_points"]
+    # Headline basis is total exergy input.
     assert abs(dev["exergy_total_input_basis"]) <= CALIBRATION_TOL_PERCENT_POINTS
-    # The fuel-stream basis is reported with its larger deviation.
+    # The fuel-stream basis is reported alongside with its larger deviation.
     assert dev["exergy_fuel_basis"] > CALIBRATION_TOL_PERCENT_POINTS
     assert CAL["targets_engine_verified"] is True
 

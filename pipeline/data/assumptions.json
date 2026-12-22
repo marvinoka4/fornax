@@ -13,8 +13,18 @@
     },
     "dead_state_follows_ambient": {
       "label": "assumption",
-      "statement": "The exergy dead state equals the ambient temperature and pressure of each case. The calibration case uses T0 = 30.0 C and P0 = 101.325 kPa.",
+      "statement": "The exergy dead state equals the ambient temperature and pressure of each case, so T0 tracks ambient temperature at every sweep point. The calibration case uses T0 = 30.0 C and P0 = 101.325 kPa. Confirmed by the owner.",
       "rationale": "Standard exergy practice. Szargut chemical exergies are used as supplied (reference 298.15 K)."
+    },
+    "headline_exergy_efficiency_basis": {
+      "label": "owner decision",
+      "statement": "Headline exergy efficiency is net work over total exergy input (fuel stream plus air stream). The fuel-stream basis is reported alongside.",
+      "rationale": "Balance shares then sum to 100 %."
+    },
+    "fuel_species_v1": {
+      "label": "owner decision",
+      "statement": "v1 supports CH4, N2, O2, CO2 and H2O. C2H6 and C3H8 are deferred.",
+      "rationale": "No formation enthalpy, entropy or Szargut data supplied for heavier hydrocarbons."
     },
     "no_turbine_cooling_air": {
       "label": "assumption",

@@ -75,8 +75,8 @@ class OCGTResult:
         return self.core.eta_exergy
 
     @property
-    def eta_exergy_total_input(self) -> float:
-        return self.core.eta_exergy_total_input
+    def eta_exergy_fuel_basis(self) -> float:
+        return self.core.eta_exergy_fuel_basis
 
 
 def ocgt(inp: GasTurbineInputs) -> OCGTResult:
