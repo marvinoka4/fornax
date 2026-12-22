@@ -64,13 +64,14 @@ function Scenarios({ data }: { data: ScenariosFile }) {
         />
         <span className="text-sm text-muted">Relative humidity {formatNumber(100 * c.relative_humidity, 0)} %, Canaanland-scale machine.</span>
       </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5">
         {kinds.map((k) => {
           const rec = c.scenarios[k];
           const m = rec.metrics;
           return (
             <Card key={k} title={TITLES[k]}>
-              <dl className="mb-4 grid grid-cols-2 gap-3">
+             <div className="grid gap-6 md:grid-cols-[240px_1fr]">
+              <dl className="grid grid-cols-2 content-start gap-4 md:grid-cols-1">
                 <Stat label="Net electricity" value={formatKw(m.W_net_kW)} />
                 <Stat label="Thermal efficiency" value={formatPercent(m.eta_thermal_percent, 1)} />
                 <Stat label="Exergy efficiency" value={formatPercent(m.eta_exergy_percent, 1)} />
@@ -80,6 +81,7 @@ function Scenarios({ data }: { data: ScenariosFile }) {
                 />
               </dl>
               <GrassmannDiagram title={TITLES[k]} data={buildGrassmann(rec)} />
+             </div>
             </Card>
           );
         })}

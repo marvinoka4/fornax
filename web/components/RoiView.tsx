@@ -100,14 +100,15 @@ function Roi({ scenarios, economics }: { scenarios: ScenariosFile; economics: Ec
               {describe("CCHP")}
             </p>
             <p className="mt-1 text-sm text-ink">{describe("CCHP+IAC")}</p>
-            <div className="mt-4" style={{ width: "100%", height: 280 }}>
+            <p className="mt-4 text-xs text-muted">Vertical axis: base payback in years. Horizontal axis: cooling utilisation in per cent. The dashed line marks the chosen utilisation.</p>
+            <div className="mt-2" style={{ width: "100%", height: 300 }}>
               <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                <LineChart data={curve} margin={{ top: 8, right: 16, bottom: 24, left: 8 }}>
+                <LineChart data={curve} margin={{ top: 8, right: 16, bottom: 8, left: 8 }}>
                   <CartesianGrid stroke="#24324f" />
-                  <XAxis dataKey="utilisation_percent" type="number" domain={[0, 100]} stroke="#9fb0cf" tick={{ fill: "#9fb0cf", fontSize: 12 }} label={{ value: "Cooling utilisation (%)", position: "insideBottom", offset: -12, fill: "#9fb0cf" }} />
-                  <YAxis stroke="#9fb0cf" tick={{ fill: "#9fb0cf", fontSize: 12 }} width={56} label={{ value: "Base payback (years)", angle: -90, position: "insideLeft", fill: "#9fb0cf" }} />
+                  <XAxis dataKey="utilisation_percent" type="number" domain={[0, 100]} stroke="#9fb0cf" tick={{ fill: "#9fb0cf", fontSize: 12 }} />
+                  <YAxis stroke="#9fb0cf" tick={{ fill: "#9fb0cf", fontSize: 12 }} width={40} />
                   <Tooltip contentStyle={{ background: "#0d1424", border: "1px solid #24324f", color: "#e6eefc" }} formatter={(v) => (v === null ? "No payback" : `${formatNumber(Number(v), 2)} years`)} labelFormatter={(l) => `Utilisation ${l} %`} />
-                  <Legend />
+                  <Legend verticalAlign="top" height={28} />
                   <ReferenceLine x={util} stroke="#9fb0cf" strokeDasharray="4 4" />
                   {RETROFIT_KINDS.map((k) => (
                     <Line key={k} dataKey={k} stroke={SCENARIO_COLOURS[k]} dot={false} strokeWidth={2} isAnimationActive={false} connectNulls={false} />

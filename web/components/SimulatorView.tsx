@@ -85,7 +85,7 @@ function Simulator({ surrogate, economics }: { surrogate: SurrogateFile; economi
           <Card><BarCompare title="Annual fuel spend (USD)" unit="USD" data={rows.map((r) => ({ name: r.kind, value: r.annual_fuel_spend_usd }))} /></Card>
         </div>
         <p className="text-sm text-muted" role="note">
-          Results are interpolated from a precomputed grid of engine solves. Maximum interpolation error against the engine on {e.test_points} independent points: {formatNumber(e.max_percent, 2)} % (limit {formatNumber(e.limit_percent, 1)} %) for net power and both efficiencies. Power derating is measured against the same machine at the rated ambient temperature of {formatNumber(defaults.ambient_C, 0)} C and full load. Load factor lowers turbine inlet temperature at fixed pressure ratio and air flow.
+          Results are interpolated from a precomputed grid of engine solves. Maximum interpolation error against the engine on {e.test_points} independent points: {formatNumber(e.max_percent, 2)} % (limit {formatNumber(e.limit_percent, 1)} %) for net power and both efficiencies. Power derating is measured against the same machine at the rated ambient temperature of {formatNumber(defaults.ambient_C, 0)} C and full load. Load factor lowers turbine inlet temperature at fixed pressure ratio and air flow. Intake air is at {formatNumber(100 * surrogate.relative_humidity, 0)} % relative humidity, so the OCGT at the calibration point differs slightly from the dry-air thesis case.
         </p>
       </div>
     </div>

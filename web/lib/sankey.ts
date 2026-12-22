@@ -53,7 +53,11 @@ export interface Ribbon {
   y0: number; // top at source
   y1: number; // top at target
   height: number;
+  labelY: number; // vertical centre of the label, spaced so labels never overlap
 }
+
+/** Smallest vertical distance between label centres. */
+export const LABEL_SPACING = 30;
 
 /** Lay out a single-source Sankey in a box. Returns ribbons and target node tops. */
 export function layoutSankey(g: Grassmann, height: number, gap: number): Ribbon[] {
@@ -62,11 +66,22 @@ export function layoutSankey(g: Grassmann, height: number, gap: number): Ribbon[
   const scale = usable / g.total;
   let sourceCursor = 0;
   let targetCursor = 0;
-  return g.flows.map((flow) => {
+  const ribbons = g.flows.map((flow) => {
     const h = Math.max(flow.value * scale, 0);
-    const r: Ribbon = { flow, y0: sourceCursor, y1: targetCursor, height: h };
+    const r: Ribbon = { flow, y0: sourceCursor, y1: targetCursor, height: h, labelY: targetCursor + h / 2 };
     sourceCursor += h;
     targetCursor += h + gap;
     return r;
   });
+  // Push labels down where they would collide, then back up if the last one leaves the box.
+  const half = LABEL_SPACING / 2;
+  for (let i = 0; i < ribbons.length; i++) {
+    const min = i === 0 ? half : ribbons[i - 1].labelY + LABEL_SPACING;
+    ribbons[i].labelY = Math.max(ribbons[i].labelY, min);
+  }
+  for (let i = ribbons.length - 1; i >= 0; i--) {
+    const max = i === ribbons.length - 1 ? height - half : ribbons[i + 1].labelY - LABEL_SPACING;
+    ribbons[i].labelY = Math.min(ribbons[i].labelY, max);
+  }
+  return ribbons;
 }

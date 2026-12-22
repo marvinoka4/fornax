@@ -44,3 +44,17 @@ describe("Grassmann flows", () => {
     expect(rib[rib.length - 1].y1 + rib[rib.length - 1].height).toBeCloseTo(300, 9);
   });
 });
+
+describe("label layout", () => {
+  it("keeps labels apart and inside the box for every scenario", async () => {
+    const { LABEL_SPACING } = await import("@/lib/sankey");
+    for (const caseKey of ["30C", "38C"]) {
+      for (const kind of SCENARIO_KINDS) {
+        const rib = layoutSankey(buildGrassmann(data[caseKey].scenarios[kind]), 300, 8);
+        for (let i = 1; i < rib.length; i++) expect(rib[i].labelY - rib[i - 1].labelY).toBeGreaterThanOrEqual(LABEL_SPACING - 1e-9);
+        expect(rib[0].labelY).toBeGreaterThanOrEqual(LABEL_SPACING / 2 - 1e-9);
+        expect(rib[rib.length - 1].labelY).toBeLessThanOrEqual(300 - LABEL_SPACING / 2 + 1e-9);
+      }
+    }
+  });
+});
